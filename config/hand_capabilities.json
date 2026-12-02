@@ -1,0 +1,10 @@
+{
+  "enabled_fingers": [
+    "thumb",
+    "index",
+    "middle",
+    "ring"
+  ],
+  "note": "",
+  "scope": "planning_only"
+}

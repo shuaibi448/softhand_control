@@ -1,0 +1,283 @@
+{
+  "object_id": "TEST_ONLY sync",
+  "condition": "desk",
+  "criterion": "held",
+  "material": "未知",
+  "template": "pose",
+  "policy": "fixed",
+  "trial_mode": "ordinary",
+  "id": "20261129_155109_23f05a29",
+  "created": "2026-11-29T15:51:09.118163+08:00",
+  "state": "unknown",
+  "retry_limit": 0,
+  "execution": "operator_assisted",
+  "observation": {
+    "fresh": true,
+    "frame_fresh": true,
+    "stream_running": true,
+    "role": "elbow",
+    "frame_stamp": 64825.343,
+    "frame_sequence": 2,
+    "stream_epoch": 0,
+    "source": "camera",
+    "camera": 1,
+    "instance": [
+      "elbow",
+      0,
+      1
+    ],
+    "camera_calibration": "",
+    "plane_revision": 0,
+    "detector": "hsv",
+    "plane": null,
+    "markers": [],
+    "video_path": "",
+    "recording_path": null,
+    "geometry": null,
+    "appearance": [
+      0.53333,
+      0.81569,
+      0.76471,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shape": {
+      "major_px": 49.0,
+      "minor_px": 49.0,
+      "axis_deg": 90.0,
+      "area_px": 2401.0,
+      "method": "colour_contour"
+    },
+    "bbox": [
+      30,
+      20,
+      50,
+      50
+    ],
+    "target_id": "red",
+    "pixel": [
+      54.5,
+      44.5
+    ],
+    "location": null,
+    "stable_seconds": 0.5500000000029104,
+    "image_size": [
+      160,
+      120
+    ],
+    "support_view": {
+      "fresh": true,
+      "frame_fresh": true,
+      "stream_running": true,
+      "role": "palm",
+      "frame_stamp": 64825.343,
+      "frame_sequence": 2,
+      "stream_epoch": 0,
+      "source": "camera",
+      "camera": 0,
+      "instance": [
+        "palm",
+        0,
+        1
+      ],
+      "camera_calibration": "",
+      "plane_revision": 0,
+      "detector": "hsv",
+      "plane": null,
+      "markers": [],
+      "video_path": "",
+      "recording_path": null,
+      "geometry": null,
+      "appearance": [
+        0.53333,
+        0.81569,
+        0.76471,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape": {
+        "major_px": 49.0,
+        "minor_px": 49.0,
+        "axis_deg": 90.0,
+        "area_px": 2401.0,
+        "method": "colour_contour"
+      },
+      "bbox": [
+        30,
+        20,
+        50,
+        50
+      ],
+      "target_id": "red",
+      "pixel": [
+        54.5,
+        44.5
+      ],
+      "location": null,
+      "stable_seconds": 0.5500000000029104,
+      "image_size": [
+        160,
+        120
+      ]
+    },
+    "spatially_fused": false
+  },
+  "connection": "79973a10c89a4544bc976ca63e71a556",
+  "servo_baseline": {
+    "thumb_root": 100,
+    "thumb_mid": 100,
+    "thumb_tip": 100,
+    "index": 100,
+    "middle": 100,
+    "ring": 100
+  },
+  "target_offsets": {
+    "index": 10
+  },
+  "pose_source": "stationary_readback",
+  "measured_endpoints": {
+    "index": [
+      0,
+      20
+    ]
+  },
+  "events": [
+    {
+      "kind": "recordings",
+      "elapsed_s": 0.0,
+      "data": {
+        "palm": "palm",
+        "elbow": "elbow"
+      },
+      "external_roles": []
+    },
+    {
+      "kind": "capture_settings",
+      "elapsed_s": 0.0,
+      "data": {
+        "primary_role": "elbow",
+        "roles": {
+          "palm": {
+            "source": "camera",
+            "camera": 0
+          },
+          "elbow": {
+            "source": "camera",
+            "camera": 1
+          }
+        },
+        "window_ms": 100.0
+      }
+    },
+    {
+      "kind": "external_feedback",
+      "elapsed_s": 20.0,
+      "data": {
+        "time_base": "seconds_since_trial_start",
+        "external_clock": {
+          "id": "TEST_ONLY oscillator",
+          "unit": "ns"
+        },
+        "source": "TEST_ONLY sensor",
+        "samples": [
+          {
+            "elapsed_s": 1,
+            "channel": "contact",
+            "unit": "raw",
+            "value": 0,
+            "timestamp": "1800000000000000001"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "external_feedback",
+      "elapsed_s": 20.0,
+      "data": {
+        "time_base": "seconds_since_trial_start",
+        "external_clock": {
+          "id": "TEST_ONLY oscillator",
+          "unit": "ns"
+        },
+        "source": "TEST_ONLY sensor",
+        "samples": [
+          {
+            "elapsed_s": 11,
+            "channel": "contact",
+            "unit": "raw",
+            "value": 1,
+            "timestamp": "1800000010020000001"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "recording_status",
+      "elapsed_s": 20.0,
+      "data": {
+        "palm": {
+          "active": false,
+          "path": "palm",
+          "frames": 2,
+          "image_size": [
+            160,
+            120
+          ],
+          "error": "",
+          "nominal_playback_fps": 20.0,
+          "first_received": 1001.0,
+          "last_received": 1011.0,
+          "timing_source": "frames.jsonl, not AVI playback rate",
+          "codec": "FFV1",
+          "lossless": true
+        },
+        "elbow": {
+          "active": false,
+          "path": "elbow",
+          "frames": 2,
+          "image_size": [
+            160,
+            120
+          ],
+          "error": "",
+          "nominal_playback_fps": 20.0,
+          "first_received": 1001.0,
+          "last_received": 1011.0,
+          "timing_source": "frames.jsonl, not AVI playback rate",
+          "codec": "FFV1",
+          "lossless": true
+        }
+      }
+    }
+  ],
+  "tactile_available": false,
+  "test_only": true,
+  "trial_start_monotonic": 1000.0,
+  "notes": "",
+  "dropped": null,
+  "retries": 0,
+  "operator_reported_retries": 0,
+  "operator_interventions": null,
+  "confirmed_command_count": 0,
+  "duration_s": 20.0,
+  "sync_event_pairs": [
+    {
+      "trial_id": "20261129_155109_23f05a29",
+      "role": "palm",
+      "frame": 0,
+      "event_number": 3,
+      "sample_number": 1,
+      "name": "首次接触"
+    },
+    {
+      "trial_id": "20261129_155109_23f05a29",
+      "role": "palm",
+      "frame": 1,
+      "event_number": 4,
+      "sample_number": 1,
+      "name": "释放"
+    }
+  ]
+}

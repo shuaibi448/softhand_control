@@ -1,0 +1,11 @@
+{
+  "enabled": false,
+  "limits": {
+    "thumb_root": 6200,
+    "thumb_mid": 6500,
+    "thumb_tip": 8600,
+    "index": 16000,
+    "middle": 19972,
+    "ring": 16500
+  }
+}

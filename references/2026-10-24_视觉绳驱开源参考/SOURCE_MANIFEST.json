@@ -1,0 +1,396 @@
+{
+  "checked_date": "2026-10-24",
+  "retrieved_at": "2026-10-24T00:41:49.517142+08:00",
+  "transport": "HTTPS through local Clash HTTP proxy 127.0.0.1:7890",
+  "scope": "Selected text references only; not an installed or executable integration",
+  "repositories": [
+    {
+      "repository": "Chestnut-Robotics/aero-hand-open",
+      "commit": "7bb2f23485a7d440960c21046da642de132b7745",
+      "license_metadata": "NOASSERTION",
+      "files": [
+        "README.md",
+        "LICENSE.md",
+        "firmware/LICENSE",
+        "sdk/LICENSE",
+        "sdk/src/aero_open_sdk/joints_to_actuations.py",
+        "sdk/src/aero_open_sdk/actuations_to_joints.py",
+        "sdk/src/aero_open_sdk/aero_hand.py",
+        "ros2/src/aero_hand_open_retargeting/aero_hand_open_retargeting/mediapipe_retargeting.py",
+        "ros2/src/aero_hand_open_retargeting/aero_hand_open_retargeting/utils/normalize.py",
+        "ros2/src/webcam_mocap/webcam_mocap/webcam_mocap.py",
+        "ros2/src/aero_hand_open/aero_hand_open/aero_hand_node.py"
+      ]
+    },
+    {
+      "repository": "ruka-hand-v2/RUKA-v2",
+      "commit": "f19818821c90f985be30ce3ea7b35e5c5db6b7ce",
+      "license_metadata": "MIT",
+      "files": [
+        "README.md",
+        "LICENSE",
+        "teleop_mediapipe.py",
+        "retargeting/dex_retarget_controller_mp.py",
+        "ruka_hand/control/hand.py",
+        "calibrate_motors.py"
+      ]
+    },
+    {
+      "repository": "dexsuite/dex-retargeting",
+      "commit": "3f56141bc8bd2760d5e452e382937269554ebb21",
+      "license_metadata": "MIT",
+      "files": [
+        "README.md",
+        "LICENSE",
+        "example/vector_retargeting/README.md",
+        "example/vector_retargeting/single_hand_detector.py",
+        "example/vector_retargeting/show_realtime_retargeting.py",
+        "src/dex_retargeting/optimizer.py",
+        "src/dex_retargeting/retargeting_config.py",
+        "src/dex_retargeting/kinematics_adaptor.py",
+        "pyproject.toml"
+      ]
+    },
+    {
+      "repository": "iotdesignshop/dexhand-ble",
+      "commit": "a00fde236ac4d01dbd0349bf89df13c4946d4619",
+      "license_metadata": "NOASSERTION",
+      "files": [
+        "README.md",
+        "LICENSE",
+        "Python/dexhand-ble.py",
+        "Arduino/DexHand-RP2040-BLE/DexHand-RP2040-BLE.ino"
+      ]
+    },
+    {
+      "repository": "jmduea/ruka_mg996r",
+      "commit": "6973f311c92c57fa1811c87b6b326f209afaf6ed",
+      "license_metadata": "MIT",
+      "files": [
+        "README.md",
+        "LICENSE",
+        "src/ruka_mg996r/client/__main__.py",
+        "src/ruka_mg996r/calibration/tendon_calibrator.py",
+        "src/ruka_mg996r/shared/types.py"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "repository": "Chestnut-Robotics/aero-hand-open",
+      "commit": "7bb2f23485a7d440960c21046da642de132b7745",
+      "source_path": "LICENSE.md",
+      "url": "https://raw.githubusercontent.com/Chestnut-Robotics/aero-hand-open/7bb2f23485a7d440960c21046da642de132b7745/LICENSE.md",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/Chestnut-Robotics__aero-hand-open/LICENSE.md",
+      "bytes": 5666,
+      "sha256": "43bac57ebd06208a7b1f5bcf59a31ca8fd5ef56f936d5c7d12fd56f797b001a7"
+    },
+    {
+      "repository": "Chestnut-Robotics/aero-hand-open",
+      "commit": "7bb2f23485a7d440960c21046da642de132b7745",
+      "source_path": "README.md",
+      "url": "https://raw.githubusercontent.com/Chestnut-Robotics/aero-hand-open/7bb2f23485a7d440960c21046da642de132b7745/README.md",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/Chestnut-Robotics__aero-hand-open/README.md",
+      "bytes": 12915,
+      "sha256": "3e223978ee21554566974606daca1f6ec621d6ea814cec91dc0b2bbde0ee9285"
+    },
+    {
+      "repository": "Chestnut-Robotics/aero-hand-open",
+      "commit": "7bb2f23485a7d440960c21046da642de132b7745",
+      "source_path": "firmware/LICENSE",
+      "url": "https://raw.githubusercontent.com/Chestnut-Robotics/aero-hand-open/7bb2f23485a7d440960c21046da642de132b7745/firmware/LICENSE",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/Chestnut-Robotics__aero-hand-open/firmware/LICENSE",
+      "bytes": 11380,
+      "sha256": "f1840470002e769d94833ee4697a895749f4132af9d38a7370c29ffef098d15f"
+    },
+    {
+      "repository": "Chestnut-Robotics/aero-hand-open",
+      "commit": "7bb2f23485a7d440960c21046da642de132b7745",
+      "source_path": "ros2/src/aero_hand_open/aero_hand_open/aero_hand_node.py",
+      "url": "https://raw.githubusercontent.com/Chestnut-Robotics/aero-hand-open/7bb2f23485a7d440960c21046da642de132b7745/ros2/src/aero_hand_open/aero_hand_open/aero_hand_node.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/Chestnut-Robotics__aero-hand-open/ros2/src/aero_hand_open/aero_hand_open/aero_hand_node.py",
+      "bytes": 11389,
+      "sha256": "ca3bfbd95263f1e7f90be2fdb3ca11342cd5a10a84027b6ee5a3fa96a9387ca2"
+    },
+    {
+      "repository": "Chestnut-Robotics/aero-hand-open",
+      "commit": "7bb2f23485a7d440960c21046da642de132b7745",
+      "source_path": "ros2/src/aero_hand_open_retargeting/aero_hand_open_retargeting/mediapipe_retargeting.py",
+      "url": "https://raw.githubusercontent.com/Chestnut-Robotics/aero-hand-open/7bb2f23485a7d440960c21046da642de132b7745/ros2/src/aero_hand_open_retargeting/aero_hand_open_retargeting/mediapipe_retargeting.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/Chestnut-Robotics__aero-hand-open/ros2/src/aero_hand_open_retargeting/aero_hand_open_retargeting/mediapipe_retargeting.py",
+      "bytes": 3838,
+      "sha256": "b92150adef8137bf002a3ce8020849052929f89f1ebd3c4006c73994e4a20310"
+    },
+    {
+      "repository": "Chestnut-Robotics/aero-hand-open",
+      "commit": "7bb2f23485a7d440960c21046da642de132b7745",
+      "source_path": "ros2/src/aero_hand_open_retargeting/aero_hand_open_retargeting/utils/normalize.py",
+      "url": "https://raw.githubusercontent.com/Chestnut-Robotics/aero-hand-open/7bb2f23485a7d440960c21046da642de132b7745/ros2/src/aero_hand_open_retargeting/aero_hand_open_retargeting/utils/normalize.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/Chestnut-Robotics__aero-hand-open/ros2/src/aero_hand_open_retargeting/aero_hand_open_retargeting/utils/normalize.py",
+      "bytes": 2872,
+      "sha256": "e5356a84cfced2ab409a2acdd5641dd0e0275c130eea23dc4b917fe46624e5a3"
+    },
+    {
+      "repository": "Chestnut-Robotics/aero-hand-open",
+      "commit": "7bb2f23485a7d440960c21046da642de132b7745",
+      "source_path": "ros2/src/webcam_mocap/webcam_mocap/webcam_mocap.py",
+      "url": "https://raw.githubusercontent.com/Chestnut-Robotics/aero-hand-open/7bb2f23485a7d440960c21046da642de132b7745/ros2/src/webcam_mocap/webcam_mocap/webcam_mocap.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/Chestnut-Robotics__aero-hand-open/ros2/src/webcam_mocap/webcam_mocap/webcam_mocap.py",
+      "bytes": 5944,
+      "sha256": "bb10bdc978393c4cbb89b165f2269c2f2e28c8f9cfc474ea6b273874e2750e55"
+    },
+    {
+      "repository": "Chestnut-Robotics/aero-hand-open",
+      "commit": "7bb2f23485a7d440960c21046da642de132b7745",
+      "source_path": "sdk/LICENSE",
+      "url": "https://raw.githubusercontent.com/Chestnut-Robotics/aero-hand-open/7bb2f23485a7d440960c21046da642de132b7745/sdk/LICENSE",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/Chestnut-Robotics__aero-hand-open/sdk/LICENSE",
+      "bytes": 159,
+      "sha256": "45e1b76c0b13d5f0a3685a03381652a541a73ac38ca36c92068cfef0e79d2d01"
+    },
+    {
+      "repository": "Chestnut-Robotics/aero-hand-open",
+      "commit": "7bb2f23485a7d440960c21046da642de132b7745",
+      "source_path": "sdk/src/aero_open_sdk/actuations_to_joints.py",
+      "url": "https://raw.githubusercontent.com/Chestnut-Robotics/aero-hand-open/7bb2f23485a7d440960c21046da642de132b7745/sdk/src/aero_open_sdk/actuations_to_joints.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/Chestnut-Robotics__aero-hand-open/sdk/src/aero_open_sdk/actuations_to_joints.py",
+      "bytes": 3768,
+      "sha256": "32ad614e7fe6e32ece3fd6ccc58c6cadaace0217c1cb327e2932c0a963f347fa"
+    },
+    {
+      "repository": "Chestnut-Robotics/aero-hand-open",
+      "commit": "7bb2f23485a7d440960c21046da642de132b7745",
+      "source_path": "sdk/src/aero_open_sdk/aero_hand.py",
+      "url": "https://raw.githubusercontent.com/Chestnut-Robotics/aero-hand-open/7bb2f23485a7d440960c21046da642de132b7745/sdk/src/aero_open_sdk/aero_hand.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/Chestnut-Robotics__aero-hand-open/sdk/src/aero_open_sdk/aero_hand.py",
+      "bytes": 20695,
+      "sha256": "a85674d98c0dea52494b8f3fab2e1b242d927c2ba4b2ce9c5014afdd9c506f60"
+    },
+    {
+      "repository": "Chestnut-Robotics/aero-hand-open",
+      "commit": "7bb2f23485a7d440960c21046da642de132b7745",
+      "source_path": "sdk/src/aero_open_sdk/joints_to_actuations.py",
+      "url": "https://raw.githubusercontent.com/Chestnut-Robotics/aero-hand-open/7bb2f23485a7d440960c21046da642de132b7745/sdk/src/aero_open_sdk/joints_to_actuations.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/Chestnut-Robotics__aero-hand-open/sdk/src/aero_open_sdk/joints_to_actuations.py",
+      "bytes": 3615,
+      "sha256": "de3da409ce0849eba255f78828d2e3cdfb339416a68d1fb86d181e2abe4e5b79"
+    },
+    {
+      "repository": "dexsuite/dex-retargeting",
+      "commit": "3f56141bc8bd2760d5e452e382937269554ebb21",
+      "source_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/dexsuite/dex-retargeting/3f56141bc8bd2760d5e452e382937269554ebb21/LICENSE",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/dexsuite__dex-retargeting/LICENSE",
+      "bytes": 1075,
+      "sha256": "9fe9a2d1a06b91db137b5f50ee4e3914b0b8c1df523b81bdd0a9d930e1ce6106"
+    },
+    {
+      "repository": "dexsuite/dex-retargeting",
+      "commit": "3f56141bc8bd2760d5e452e382937269554ebb21",
+      "source_path": "README.md",
+      "url": "https://raw.githubusercontent.com/dexsuite/dex-retargeting/3f56141bc8bd2760d5e452e382937269554ebb21/README.md",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/dexsuite__dex-retargeting/README.md",
+      "bytes": 5515,
+      "sha256": "164615a094eff3770f9a6785b1576e6783585242317c0d011d044b3ffe8b534d"
+    },
+    {
+      "repository": "dexsuite/dex-retargeting",
+      "commit": "3f56141bc8bd2760d5e452e382937269554ebb21",
+      "source_path": "example/vector_retargeting/README.md",
+      "url": "https://raw.githubusercontent.com/dexsuite/dex-retargeting/3f56141bc8bd2760d5e452e382937269554ebb21/example/vector_retargeting/README.md",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/dexsuite__dex-retargeting/example/vector_retargeting/README.md",
+      "bytes": 2100,
+      "sha256": "11336797ce80d40fec04395457b8a822ddca21f595b654fc6867903b9a93a303"
+    },
+    {
+      "repository": "dexsuite/dex-retargeting",
+      "commit": "3f56141bc8bd2760d5e452e382937269554ebb21",
+      "source_path": "example/vector_retargeting/show_realtime_retargeting.py",
+      "url": "https://raw.githubusercontent.com/dexsuite/dex-retargeting/3f56141bc8bd2760d5e452e382937269554ebb21/example/vector_retargeting/show_realtime_retargeting.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/dexsuite__dex-retargeting/example/vector_retargeting/show_realtime_retargeting.py",
+      "bytes": 7325,
+      "sha256": "6ac2f7ddbe129d014a365c97cf96bd665108c6e0e2765c52231190a4743a2c2b"
+    },
+    {
+      "repository": "dexsuite/dex-retargeting",
+      "commit": "3f56141bc8bd2760d5e452e382937269554ebb21",
+      "source_path": "example/vector_retargeting/single_hand_detector.py",
+      "url": "https://raw.githubusercontent.com/dexsuite/dex-retargeting/3f56141bc8bd2760d5e452e382937269554ebb21/example/vector_retargeting/single_hand_detector.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/dexsuite__dex-retargeting/example/vector_retargeting/single_hand_detector.py",
+      "bytes": 5616,
+      "sha256": "b5aa25ca6794af93a35296280eada9bea115d101590b713d3e1507e9895775f4"
+    },
+    {
+      "repository": "dexsuite/dex-retargeting",
+      "commit": "3f56141bc8bd2760d5e452e382937269554ebb21",
+      "source_path": "pyproject.toml",
+      "url": "https://raw.githubusercontent.com/dexsuite/dex-retargeting/3f56141bc8bd2760d5e452e382937269554ebb21/pyproject.toml",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/dexsuite__dex-retargeting/pyproject.toml",
+      "bytes": 1496,
+      "sha256": "0610f30395d7579812e416b9bad312ee0637c4a2a17f26c22219371f308713c7"
+    },
+    {
+      "repository": "dexsuite/dex-retargeting",
+      "commit": "3f56141bc8bd2760d5e452e382937269554ebb21",
+      "source_path": "src/dex_retargeting/kinematics_adaptor.py",
+      "url": "https://raw.githubusercontent.com/dexsuite/dex-retargeting/3f56141bc8bd2760d5e452e382937269554ebb21/src/dex_retargeting/kinematics_adaptor.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/dexsuite__dex-retargeting/src/dex_retargeting/kinematics_adaptor.py",
+      "bytes": 4065,
+      "sha256": "c0fc49bc228fb693ef38b4743b5912743e3246ed5de13fa41a94db080c07e27c"
+    },
+    {
+      "repository": "dexsuite/dex-retargeting",
+      "commit": "3f56141bc8bd2760d5e452e382937269554ebb21",
+      "source_path": "src/dex_retargeting/optimizer.py",
+      "url": "https://raw.githubusercontent.com/dexsuite/dex-retargeting/3f56141bc8bd2760d5e452e382937269554ebb21/src/dex_retargeting/optimizer.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/dexsuite__dex-retargeting/src/dex_retargeting/optimizer.py",
+      "bytes": 22705,
+      "sha256": "6b816d65c81f2e959ea6b76876bb03c2b768be95064a1b4b9e1563d36262cdf8"
+    },
+    {
+      "repository": "dexsuite/dex-retargeting",
+      "commit": "3f56141bc8bd2760d5e452e382937269554ebb21",
+      "source_path": "src/dex_retargeting/retargeting_config.py",
+      "url": "https://raw.githubusercontent.com/dexsuite/dex-retargeting/3f56141bc8bd2760d5e452e382937269554ebb21/src/dex_retargeting/retargeting_config.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/dexsuite__dex-retargeting/src/dex_retargeting/retargeting_config.py",
+      "bytes": 10572,
+      "sha256": "498427e26c34ec68127ee3986a0c650e428151b28f7c60dfbac69a502a49e526"
+    },
+    {
+      "repository": "iotdesignshop/dexhand-ble",
+      "commit": "a00fde236ac4d01dbd0349bf89df13c4946d4619",
+      "source_path": "Arduino/DexHand-RP2040-BLE/DexHand-RP2040-BLE.ino",
+      "url": "https://raw.githubusercontent.com/iotdesignshop/dexhand-ble/a00fde236ac4d01dbd0349bf89df13c4946d4619/Arduino/DexHand-RP2040-BLE/DexHand-RP2040-BLE.ino",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/iotdesignshop__dexhand-ble/Arduino/DexHand-RP2040-BLE/DexHand-RP2040-BLE.ino",
+      "bytes": 22772,
+      "sha256": "038b250bbe44cba8be255d0767e8937c0895eb435c54729b6d6056b275192de2"
+    },
+    {
+      "repository": "iotdesignshop/dexhand-ble",
+      "commit": "a00fde236ac4d01dbd0349bf89df13c4946d4619",
+      "source_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/iotdesignshop/dexhand-ble/a00fde236ac4d01dbd0349bf89df13c4946d4619/LICENSE",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/iotdesignshop__dexhand-ble/LICENSE",
+      "bytes": 20849,
+      "sha256": "1349a4b6148492b44f629e64eed676612e234fe9a839e4f3b277c1482c8849f1"
+    },
+    {
+      "repository": "iotdesignshop/dexhand-ble",
+      "commit": "a00fde236ac4d01dbd0349bf89df13c4946d4619",
+      "source_path": "Python/dexhand-ble.py",
+      "url": "https://raw.githubusercontent.com/iotdesignshop/dexhand-ble/a00fde236ac4d01dbd0349bf89df13c4946d4619/Python/dexhand-ble.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/iotdesignshop__dexhand-ble/Python/dexhand-ble.py",
+      "bytes": 17109,
+      "sha256": "9d7455967d77b606d7f4baa2916c9ca06ed62746ff9cfc47647a95ba27b86869"
+    },
+    {
+      "repository": "iotdesignshop/dexhand-ble",
+      "commit": "a00fde236ac4d01dbd0349bf89df13c4946d4619",
+      "source_path": "README.md",
+      "url": "https://raw.githubusercontent.com/iotdesignshop/dexhand-ble/a00fde236ac4d01dbd0349bf89df13c4946d4619/README.md",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/iotdesignshop__dexhand-ble/README.md",
+      "bytes": 14090,
+      "sha256": "09b5a2215b85e37d8773760d58af079d0b37752ff487bcfa12e97503761463e6"
+    },
+    {
+      "repository": "jmduea/ruka_mg996r",
+      "commit": "6973f311c92c57fa1811c87b6b326f209afaf6ed",
+      "source_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/jmduea/ruka_mg996r/6973f311c92c57fa1811c87b6b326f209afaf6ed/LICENSE",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/jmduea__ruka_mg996r/LICENSE",
+      "bytes": 1065,
+      "sha256": "f46a3f30bb973f6fa64a2db093205663d2fb738f5a7fb4627de6a08793c98393"
+    },
+    {
+      "repository": "jmduea/ruka_mg996r",
+      "commit": "6973f311c92c57fa1811c87b6b326f209afaf6ed",
+      "source_path": "README.md",
+      "url": "https://raw.githubusercontent.com/jmduea/ruka_mg996r/6973f311c92c57fa1811c87b6b326f209afaf6ed/README.md",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/jmduea__ruka_mg996r/README.md",
+      "bytes": 10418,
+      "sha256": "2a47a5df8da6305d3eb54da2571a451d5849d4e895898815319f641371aba5fb"
+    },
+    {
+      "repository": "jmduea/ruka_mg996r",
+      "commit": "6973f311c92c57fa1811c87b6b326f209afaf6ed",
+      "source_path": "src/ruka_mg996r/calibration/tendon_calibrator.py",
+      "url": "https://raw.githubusercontent.com/jmduea/ruka_mg996r/6973f311c92c57fa1811c87b6b326f209afaf6ed/src/ruka_mg996r/calibration/tendon_calibrator.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/jmduea__ruka_mg996r/src/ruka_mg996r/calibration/tendon_calibrator.py",
+      "bytes": 16044,
+      "sha256": "501038156207c788781a971c76918ff1bf4b7ca4877b331341704505f7255926"
+    },
+    {
+      "repository": "jmduea/ruka_mg996r",
+      "commit": "6973f311c92c57fa1811c87b6b326f209afaf6ed",
+      "source_path": "src/ruka_mg996r/client/__main__.py",
+      "url": "https://raw.githubusercontent.com/jmduea/ruka_mg996r/6973f311c92c57fa1811c87b6b326f209afaf6ed/src/ruka_mg996r/client/__main__.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/jmduea__ruka_mg996r/src/ruka_mg996r/client/__main__.py",
+      "bytes": 1447,
+      "sha256": "4c4e17fd001c76d9c669688a7a99be476784ddeefa8390592684115d1ba18a9a"
+    },
+    {
+      "repository": "jmduea/ruka_mg996r",
+      "commit": "6973f311c92c57fa1811c87b6b326f209afaf6ed",
+      "source_path": "src/ruka_mg996r/shared/types.py",
+      "url": "https://raw.githubusercontent.com/jmduea/ruka_mg996r/6973f311c92c57fa1811c87b6b326f209afaf6ed/src/ruka_mg996r/shared/types.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/jmduea__ruka_mg996r/src/ruka_mg996r/shared/types.py",
+      "bytes": 6215,
+      "sha256": "eaae74efd02275e97f4435bbba5b2a1080d2709c2aa8a6df9ac736aea57e7a7c"
+    },
+    {
+      "repository": "ruka-hand-v2/RUKA-v2",
+      "commit": "f19818821c90f985be30ce3ea7b35e5c5db6b7ce",
+      "source_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/ruka-hand-v2/RUKA-v2/f19818821c90f985be30ce3ea7b35e5c5db6b7ce/LICENSE",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/ruka-hand-v2__RUKA-v2/LICENSE",
+      "bytes": 1069,
+      "sha256": "59ccc01d961d6b858e8d05241442b01e351e2309f604816d1394faafe7b4e926"
+    },
+    {
+      "repository": "ruka-hand-v2/RUKA-v2",
+      "commit": "f19818821c90f985be30ce3ea7b35e5c5db6b7ce",
+      "source_path": "README.md",
+      "url": "https://raw.githubusercontent.com/ruka-hand-v2/RUKA-v2/f19818821c90f985be30ce3ea7b35e5c5db6b7ce/README.md",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/ruka-hand-v2__RUKA-v2/README.md",
+      "bytes": 5576,
+      "sha256": "509e1bca835d870c4000d0fbc691a11cc6524704879c4a48c0f66a8a567556cb"
+    },
+    {
+      "repository": "ruka-hand-v2/RUKA-v2",
+      "commit": "f19818821c90f985be30ce3ea7b35e5c5db6b7ce",
+      "source_path": "calibrate_motors.py",
+      "url": "https://raw.githubusercontent.com/ruka-hand-v2/RUKA-v2/f19818821c90f985be30ce3ea7b35e5c5db6b7ce/calibrate_motors.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/ruka-hand-v2__RUKA-v2/calibrate_motors.py",
+      "bytes": 3313,
+      "sha256": "ae5e372c19f52fc381477d1dd8edce25bdd62dc71749f54bfb944639097671db"
+    },
+    {
+      "repository": "ruka-hand-v2/RUKA-v2",
+      "commit": "f19818821c90f985be30ce3ea7b35e5c5db6b7ce",
+      "source_path": "retargeting/dex_retarget_controller_mp.py",
+      "url": "https://raw.githubusercontent.com/ruka-hand-v2/RUKA-v2/f19818821c90f985be30ce3ea7b35e5c5db6b7ce/retargeting/dex_retarget_controller_mp.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/ruka-hand-v2__RUKA-v2/retargeting/dex_retarget_controller_mp.py",
+      "bytes": 8998,
+      "sha256": "b879710a63486a9c3afecc3b5647e00fe9977927f69c66f974647b0144818820"
+    },
+    {
+      "repository": "ruka-hand-v2/RUKA-v2",
+      "commit": "f19818821c90f985be30ce3ea7b35e5c5db6b7ce",
+      "source_path": "ruka_hand/control/hand.py",
+      "url": "https://raw.githubusercontent.com/ruka-hand-v2/RUKA-v2/f19818821c90f985be30ce3ea7b35e5c5db6b7ce/ruka_hand/control/hand.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/ruka-hand-v2__RUKA-v2/ruka_hand/control/hand.py",
+      "bytes": 8191,
+      "sha256": "e710fb0c107539dbf0892f6deffa1662c68345ec3a237a60b63cc92bf8188d03"
+    },
+    {
+      "repository": "ruka-hand-v2/RUKA-v2",
+      "commit": "f19818821c90f985be30ce3ea7b35e5c5db6b7ce",
+      "source_path": "teleop_mediapipe.py",
+      "url": "https://raw.githubusercontent.com/ruka-hand-v2/RUKA-v2/f19818821c90f985be30ce3ea7b35e5c5db6b7ce/teleop_mediapipe.py",
+      "local_path": "references/2026-10-24_视觉绳驱开源参考/ruka-hand-v2__RUKA-v2/teleop_mediapipe.py",
+      "bytes": 1755,
+      "sha256": "fae4183c9484730eae2363aae95223c9b892729693fc63f8845cd27604cb2aea"
+    }
+  ],
+  "failures": []
+}

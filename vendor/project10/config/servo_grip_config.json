@@ -1,0 +1,775 @@
+{
+  "thumb_deltas": {
+    "thumb_root": 8,
+    "thumb_mid": 1,
+    "thumb_tip": -2
+  },
+  "finger_directions": {
+    "index": 1,
+    "middle": 1,
+    "ring": 1
+  },
+  "finger_critical": {},
+  "finger_safe": {},
+  "finger_margin": 0.08,
+  "thumb_settle": 0.0,
+  "step_size": 300,
+  "current_start_max_steps": 4000,
+  "max_steps": 4000,
+  "grip_sequence": [],
+  "sequence_presets": {
+    "seq1": [
+      {
+        "names": [
+          "ring",
+          "thumb_tip"
+        ],
+        "deltas": {
+          "ring": 3700,
+          "thumb_tip": 3500
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "ring",
+          "index",
+          "middle"
+        ],
+        "deltas": {
+          "ring": 3900,
+          "index": 3580,
+          "middle": 2300
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_root",
+          "index",
+          "middle",
+          "ring"
+        ],
+        "deltas": {
+          "thumb_root": 0,
+          "index": 4300,
+          "middle": 4100,
+          "ring": 4750
+        },
+        "wait": 0.0
+      }
+    ],
+    "seq2": [
+      {
+        "names": [
+          "thumb_tip"
+        ],
+        "deltas": {
+          "thumb_tip": 2700
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_tip"
+        ],
+        "deltas": {
+          "thumb_tip": 3100
+        },
+        "wait": 0.5
+      },
+      {
+        "names": [
+          "middle",
+          "index"
+        ],
+        "deltas": {
+          "middle": 3200,
+          "index": 3000
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "middle"
+        ],
+        "deltas": {
+          "middle": 3300
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "middle",
+          "index"
+        ],
+        "deltas": {
+          "middle": 3300,
+          "index": 3400
+        },
+        "wait": 0.0
+      }
+    ],
+    "seq3": [
+      {
+        "names": [
+          "thumb_tip"
+        ],
+        "deltas": {
+          "thumb_tip": 2700
+        },
+        "wait": 1.0
+      },
+      {
+        "names": [
+          "index"
+        ],
+        "deltas": {
+          "index": 2800
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_root",
+          "index"
+        ],
+        "deltas": {
+          "thumb_root": 100,
+          "index": 3400
+        },
+        "wait": 0.0
+      }
+    ],
+    "temp1": [
+      {
+        "names": [
+          "thumb_tip"
+        ],
+        "deltas": {
+          "thumb_tip": 3000
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "index",
+          "middle"
+        ],
+        "deltas": {
+          "index": 3400,
+          "middle": 3300
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "index",
+          "middle"
+        ],
+        "deltas": {
+          "index": 3900,
+          "middle": 3900
+        },
+        "wait": 0.0
+      }
+    ],
+    "seq4": [
+      {
+        "names": [
+          "thumb_tip"
+        ],
+        "deltas": {
+          "thumb_tip": 2400
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "index"
+        ],
+        "deltas": {
+          "index": 2900
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_root",
+          "index"
+        ],
+        "deltas": {
+          "thumb_root": 180,
+          "index": 3700
+        },
+        "wait": 0.0
+      }
+    ],
+    "seq5": [
+      {
+        "names": [
+          "thumb_tip"
+        ],
+        "deltas": {
+          "thumb_tip": 2700
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_tip"
+        ],
+        "deltas": {
+          "thumb_tip": 3200
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "index",
+          "middle"
+        ],
+        "deltas": {
+          "index": 3400,
+          "middle": 3600
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "index",
+          "middle"
+        ],
+        "deltas": {
+          "index": 4000,
+          "middle": 3950
+        },
+        "wait": 0.0
+      }
+    ],
+    "seq6": [
+      {
+        "names": [
+          "thumb_tip"
+        ],
+        "deltas": {
+          "thumb_tip": 2700
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_tip"
+        ],
+        "deltas": {
+          "thumb_tip": 2900
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "index",
+          "middle",
+          "ring"
+        ],
+        "deltas": {
+          "index": 3300,
+          "middle": 2400,
+          "ring": 2800
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "ring",
+          "middle",
+          "index"
+        ],
+        "deltas": {
+          "ring": 4000,
+          "middle": 3800,
+          "index": 3700
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "middle",
+          "index"
+        ],
+        "deltas": {
+          "middle": 4300,
+          "index": 4200
+        },
+        "wait": 0.0
+      }
+    ],
+    "temp2": [
+      {
+        "names": [
+          "thumb_tip"
+        ],
+        "deltas": {
+          "thumb_tip": 2700
+        },
+        "wait": 0.5
+      },
+      {
+        "names": [
+          "middle",
+          "index"
+        ],
+        "deltas": {
+          "middle": 2800,
+          "index": 3000
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "middle",
+          "index"
+        ],
+        "deltas": {
+          "middle": 3860,
+          "index": 3600
+        },
+        "wait": 0.0
+      }
+    ],
+    "temp3": [
+      {
+        "names": [
+          "thumb_tip"
+        ],
+        "deltas": {
+          "thumb_tip": 1800
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "index",
+          "middle",
+          "ring"
+        ],
+        "deltas": {
+          "index": 1400,
+          "middle": 1700,
+          "ring": 1800
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_tip",
+          "thumb_root",
+          "thumb_mid"
+        ],
+        "deltas": {
+          "thumb_tip": 1100,
+          "thumb_root": 400,
+          "thumb_mid": 500
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "index",
+          "middle",
+          "ring"
+        ],
+        "deltas": {
+          "index": 3000,
+          "middle": 2800,
+          "ring": 3800
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "index",
+          "middle",
+          "ring"
+        ],
+        "deltas": {
+          "index": 4900,
+          "middle": 3700,
+          "ring": 5200
+        },
+        "wait": 0.0
+      }
+    ],
+    "cube1": [
+      {
+        "names": [
+          "thumb_tip"
+        ],
+        "deltas": {
+          "thumb_tip": 2600
+        },
+        "wait": 0.5
+      },
+      {
+        "names": [
+          "thumb_root",
+          "index",
+          "middle",
+          "ring"
+        ],
+        "deltas": {
+          "thumb_root": 250,
+          "index": 1500,
+          "middle": 1600,
+          "ring": 1750
+        },
+        "wait": 0.0
+      }
+    ],
+    "bot": [
+      {
+        "names": [
+          "thumb_root",
+          "thumb_tip"
+        ],
+        "deltas": {
+          "thumb_root": -1500,
+          "thumb_tip": 1800
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "index",
+          "middle",
+          "ring"
+        ],
+        "deltas": {
+          "index": 2300,
+          "middle": 2600,
+          "ring": 2800
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_tip",
+          "thumb_root",
+          "thumb_mid"
+        ],
+        "deltas": {
+          "thumb_tip": 1800,
+          "thumb_root": 400,
+          "thumb_mid": 500
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "index",
+          "middle",
+          "ring"
+        ],
+        "deltas": {
+          "index": 4900,
+          "middle": 4700,
+          "ring": 5200
+        },
+        "wait": 0.0
+      }
+    ],
+    "sephere": [
+      {
+        "names": [
+          "ring"
+        ],
+        "deltas": {
+          "ring": 3500
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_tip",
+          "index"
+        ],
+        "deltas": {
+          "thumb_tip": 2000,
+          "index": 2000
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_tip",
+          "ring",
+          "index",
+          "middle"
+        ],
+        "deltas": {
+          "thumb_tip": 3000,
+          "ring": 4500,
+          "index": 2500,
+          "middle": 2500
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_mid",
+          "index",
+          "middle"
+        ],
+        "deltas": {
+          "thumb_mid": 1100,
+          "index": 4000,
+          "middle": 3900
+        },
+        "wait": 0.0
+      }
+    ],
+    "sephere2": [
+      {
+        "names": [
+          "ring",
+          "thumb_tip"
+        ],
+        "deltas": {
+          "ring": 3500,
+          "thumb_tip": 1000
+        },
+        "wait": 1.0
+      },
+      {
+        "names": [
+          "thumb_tip",
+          "ring"
+        ],
+        "deltas": {
+          "thumb_tip": 3100,
+          "ring": 4500
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_mid"
+        ],
+        "deltas": {
+          "thumb_mid": 1100
+        },
+        "wait": 0.0
+      }
+    ],
+    "cb2": [
+      {
+        "names": [
+          "ring",
+          "thumb_tip"
+        ],
+        "deltas": {
+          "ring": 2500,
+          "thumb_tip": 2100
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_root"
+        ],
+        "deltas": {
+          "thumb_root": 250
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_tip",
+          "ring"
+        ],
+        "deltas": {
+          "thumb_tip": 4000,
+          "ring": 3700
+        },
+        "wait": 0.0
+      }
+    ],
+    "cylinder": [
+      {
+        "names": [
+          "ring",
+          "thumb_tip"
+        ],
+        "deltas": {
+          "ring": 2500,
+          "thumb_tip": 2100
+        },
+        "wait": 0.0
+      },
+      {
+        "names": [
+          "thumb_tip",
+          "ring"
+        ],
+        "deltas": {
+          "thumb_tip": 3600,
+          "ring": 3500
+        },
+        "wait": 0.0
+      }
+    ]
+  },
+  "base_history": [
+    {
+      "time": "2026-10-17 15:56:39",
+      "source": "启动基准",
+      "positions": {
+        "thumb_root": 804,
+        "thumb_mid": 379,
+        "thumb_tip": 1129,
+        "index": 160,
+        "middle": 3240,
+        "ring": 1905
+      }
+    },
+    {
+      "time": "2026-10-17 15:57:47",
+      "source": "当前锚点基准",
+      "positions": {
+        "thumb_root": 804,
+        "thumb_mid": 379,
+        "thumb_tip": 1129,
+        "index": 4256,
+        "middle": 3240,
+        "ring": 1905
+      }
+    }
+  ],
+  "base_manual_history": [
+    {
+      "time": "2026-09-14 14:37:07",
+      "source": "手动保存",
+      "positions": {
+        "thumb_root": 469,
+        "thumb_mid": 3251,
+        "thumb_tip": 1267,
+        "index": 419,
+        "middle": 1843,
+        "ring": 1839
+      }
+    },
+    {
+      "time": "2026-09-14 14:40:38",
+      "source": "手动保存",
+      "positions": {
+        "thumb_root": 469,
+        "thumb_mid": 3250,
+        "thumb_tip": 1267,
+        "index": 419,
+        "middle": 1843,
+        "ring": 1839
+      }
+    },
+    {
+      "time": "2026-09-14 14:41:39",
+      "source": "手动保存",
+      "positions": {
+        "thumb_root": 469,
+        "thumb_mid": 2843,
+        "thumb_tip": 1267,
+        "index": 419,
+        "middle": 1843,
+        "ring": 1839
+      }
+    },
+    {
+      "time": "2026-09-14 17:43:05",
+      "source": "手动保存",
+      "positions": {
+        "thumb_root": 1568,
+        "thumb_mid": 3238,
+        "thumb_tip": 1267,
+        "index": 699,
+        "middle": 2027,
+        "ring": 2129
+      }
+    },
+    {
+      "time": "2026-09-14 17:43:17",
+      "source": "手动保存",
+      "positions": {
+        "thumb_root": 1568,
+        "thumb_mid": 3238,
+        "thumb_tip": 1267,
+        "index": 699,
+        "middle": 2027,
+        "ring": 2129
+      }
+    },
+    {
+      "time": "2026-09-14 17:46:05",
+      "source": "手动保存",
+      "positions": {
+        "thumb_root": 1568,
+        "thumb_mid": 3238,
+        "thumb_tip": 1267,
+        "index": 449,
+        "middle": 2027,
+        "ring": 2129
+      }
+    },
+    {
+      "time": "2026-09-29 15:57:46",
+      "source": "手动保存",
+      "positions": {
+        "thumb_root": 973,
+        "thumb_mid": 258,
+        "thumb_tip": 449,
+        "index": 3765,
+        "middle": 3308,
+        "ring": 1471
+      }
+    },
+    {
+      "time": "2026-10-17 15:47:21",
+      "source": "手动保存",
+      "positions": {
+        "thumb_root": 804,
+        "thumb_mid": 379,
+        "thumb_tip": 854,
+        "index": 4256,
+        "middle": 3240,
+        "ring": 1905
+      }
+    },
+    {
+      "time": "2026-10-17 15:48:20",
+      "source": "手动保存",
+      "positions": {
+        "thumb_root": 804,
+        "thumb_mid": 379,
+        "thumb_tip": 1129,
+        "index": 4256,
+        "middle": 3240,
+        "ring": 1905
+      }
+    },
+    {
+      "time": "2026-10-17 15:57:49",
+      "source": "手动保存",
+      "positions": {
+        "thumb_root": 804,
+        "thumb_mid": 379,
+        "thumb_tip": 1129,
+        "index": 729,
+        "middle": 3240,
+        "ring": 1905
+      }
+    }
+  ],
+  "motion_speeds": {
+    "single": 60,
+    "sync": 45,
+    "reset": 45
+  }
+}

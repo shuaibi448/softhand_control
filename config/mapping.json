@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "camera": 0,
+  "width": 640,
+  "height": 480,
+  "hand": "Any",
+  "mode": "follow",
+  "alpha": 0.35,
+  "stale_seconds": 0.5,
+  "gesture_hold_seconds": 0.35,
+  "gesture_score": 0.65,
+  "send_hz": 10.0,
+  "max_delta_per_second": 20000.0,
+  "speed": 50,
+  "endpoints_confirmed": false,
+  "channels": {
+    "thumb_root": {
+      "enabled": false,
+      "open_delta": 0,
+      "closed_delta": null,
+      "human_open": null,
+      "human_closed": null,
+      "curve_points": []
+    },
+    "thumb_mid": {
+      "enabled": false,
+      "open_delta": 0,
+      "closed_delta": null,
+      "human_open": null,
+      "human_closed": null,
+      "curve_points": []
+    },
+    "thumb_tip": {
+      "enabled": false,
+      "open_delta": 0,
+      "closed_delta": null,
+      "human_open": null,
+      "human_closed": null,
+      "curve_points": []
+    },
+    "index": {
+      "enabled": true,
+      "open_delta": 0,
+      "closed_delta": 7799,
+      "human_open": 0.16668,
+      "human_closed": 0.44087,
+      "curve_points": []
+    },
+    "middle": {
+      "enabled": true,
+      "open_delta": 0,
+      "closed_delta": 11471,
+      "human_open": 0.10665,
+      "human_closed": 0.47996,
+      "curve_points": []
+    },
+    "ring": {
+      "enabled": true,
+      "open_delta": 0,
+      "closed_delta": 7371,
+      "human_open": 0.0876,
+      "human_closed": 0.43827,
+      "curve_points": []
+    }
+  },
+  "gesture_map": {
+    "Closed_Fist": "closed",
+    "Open_Palm": "open",
+    "Pointing_Up": "point",
+    "Victory": "victory"
+  }
+}

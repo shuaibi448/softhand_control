@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>物体抓取工作台</title><link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script><script defer src="/dual.js"></script><script defer src="/intrinsics.js"></script><script defer src="/cameras.js"></script><script defer src="/validation.js"></script><script defer src="/agent.js"></script><script defer src="/recording-review.js"></script><script defer src="/calibration-review.js"></script></head>
+<body><div class="app">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon glyph">&#xE771;</span><div class="side-text"><strong data-zh="软体手实验室" data-en="Soft Hand Lab"></strong><small>视觉感知与抓取</small></div></div>
+  <nav>
+    <button class="nav active" data-page="welcome" aria-current="page" title="快速开始"><span class="glyph">&#xE80F;</span><span class="side-text">快速开始</span></button>
+    <button class="nav" data-page="dual" title="双相机采集"><span class="glyph">&#xE714;</span><span class="side-text" data-zh="双相机采集" data-en="Dual cameras"></span></button>
+    <button class="nav" data-page="capability" title="手指与通道"><span class="glyph">&#xE713;</span><span class="side-text" data-zh="手指与通道" data-en="Hand capabilities"></span></button>
+    <button class="nav" data-page="intrinsics" title="相机内参标定"><span class="glyph">&#xE713;</span><span class="side-text" data-zh="相机内参标定" data-en="Camera calibration"></span></button>
+    <button class="nav" data-page="observe" title="观察与定位"><span class="glyph">&#xE7F4;</span><span class="side-text" data-zh="观察与定位" data-en="Observe & locate"></span></button>
+    <button class="nav" data-page="agent" title="实机抓取"><span class="glyph">&#xE772;</span><span class="side-text" data-zh="实机抓取" data-en="Physical grasp"></span></button>
+    <button class="nav" data-page="records" title="记录与接入"><span class="glyph">&#xE772;</span><span class="side-text" data-zh="记录与接入" data-en="Records & interfaces"></span></button>
+    <button class="nav" data-page="debugCenter" title="调试中心"><span class="glyph">&#xE90F;</span><span class="side-text">调试中心</span></button>
+  </nav>
+  <div class="side-bottom"><div class="side-text muted" data-zh="双视角采集 · HLS 实机" data-en="Dual-view capture · HLS hand"></div><button id="theme" title="明暗主题"><span class="glyph">&#xE708;</span><span class="side-text" data-zh="切换主题" data-en="Toggle theme"></span></button></div>
+</aside>
+<main>
+  <header><span class="page-glyph glyph">&#xE7F4;</span><h1 data-zh="物体抓取工作台" data-en="Object grasp workbench"></h1><span class="badge" id="sourceBadge"></span><button id="handEstop" hidden>急停关力矩</button></header>
+  <section class="page" id="welcome" aria-label="快速开始">
+    <article class="card start-sheet">
+      <h2>第一次使用</h2>
+      <div class="start-path">
+        <h3>手边没有设备</h3>
+        <p>用内置样例看一次抓取中的首次接触和释放。点一个事件，即可对照当时的相机画面与反馈。</p>
+        <button class="primary" id="welcomeSample" disabled>打开离线样例</button>
+      </div>
+      <div class="start-path">
+        <h3>两台相机已就位</h3>
+        <p>先核对手心和手肘各自的画面，再录一段短片检查绑定。</p>
+        <button id="welcomeCameras">进入双相机采集</button>
+      </div>
+    </article>
+  </section>
+  <section class="page" id="debugCenter" hidden>
+    <article class="card" id="debugMenu">
+      <div class="card-head"><span class="icon-tile glyph">&#xE90F;</span><div><h2>调试中心</h2></div></div>
+      <div class="debug-tools">
+        <section><h3>调试软体手</h3><div class="buttons"><button id="handDebugEnter">基准调试（六路舵机）</button></div><p class="muted">串口连接与「实机抓取」页共用；单路驱动不套姿态端点包络，改基准会清空已采集姿态。</p></section>
+        <section><h3>校准设备</h3><div class="buttons"><button id="calReviewEnter">相机标定与核验</button></div></section>
+        <section><h3>回看一次采集或抓取</h3><div class="buttons"><button id="reviewEnter">录像评测</button><button id="trialReviewEnter">试验复盘</button><button id="graspReplayEnter">抓取流程离线回放</button></div></section>
+        <section><h3>比较选指方法</h3><div class="buttons"><button id="holdoutEnter">留出物体选指评测</button></div></section>
+      </div>
+    </article>
+    <div class="stack" id="handDebugPage" hidden>
+      <article class="card">
+        <div class="review-toolbar"><h2>基准调试 · 六路舵机</h2><button id="handDebugBack">返回调试中心</button></div>
+        <p id="handDebugStatus" role="status">未连接软体手；请到「实机抓取」页刷新串口并「连接并读基准」。</p>
+        <div class="hand-servo-grid" id="handServoGrid"></div>
+      </article>
+      <article class="card">
+        <div class="review-toolbar"><h3>调试动作</h3><span class="badge" id="handDebugChannel">未选中</span></div>
+        <p>目标发送到选中通道。请先结束台架试验，再进行单路调试。</p>
+        <div class="buttons" id="handDebugMode"><button id="handModeOffset" class="primary">相对当前基准</button><button id="handModeAbsolute">绝对步数</button></div>
+        <label class="check"><input type="checkbox" id="handDebugLive"><span>实时发送（拖动滑块即时下发）</span></label>
+        <div class="review-controls">
+          <label>目标值（步）<input id="handDebugEntry" value="0"></label>
+          <label>速度（1–60）<input id="handDebugSpeed" value="45"></label>
+          <button id="handDebugRun" class="primary">执行</button>
+          <button id="handDebugZero" disabled>复位（回基准）</button>
+        </div>
+        <input type="range" id="handDebugSlider" min="-20000" max="20000" step="1" value="0">
+        <div class="buttons">
+          <button data-hstep="-1000">-1000</button><button data-hstep="-100">-100</button>
+          <button data-hstep="100">+100</button><button data-hstep="1000">+1000</button>
+        </div>
+        <div class="buttons">
+          <button id="handDebugRead">读取位置</button>
+          <button id="handBaseHere">当前位置记为该路基准</button>
+          <button id="handBaseApply">应用输入为新基准</button>
+          <button id="handBaseRestore">恢复启动基准</button>
+          <button id="handRebase">把当前姿态记为新基准（整手）</button>
+        </div>
+        <p id="handDebugMessage" role="status"></p>
+      </article>
+      <article class="card">
+        <div class="review-toolbar"><h3>基准历史快照</h3></div>
+        <p>自动快照仅本连接内存；手动快照已写入本地文件，重连后仍在。恢复快照或改基准都会清空已采集姿态。</p>
+        <div class="review-grid">
+          <section><h4>自动快照（保留最近2份）</h4><ul class="hand-snap-list" id="handSnapAuto"></ul></section>
+          <section><h4>手动保存的全部基准</h4><ul class="hand-snap-list" id="handSnapManual"></ul></section>
+        </div>
+        <div class="buttons">
+          <button data-hsnap="auto">保存当前基准（自动快照）</button>
+          <button data-hsnap="manual">手动保存全部基准</button>
+          <button id="handSnapRestore">恢复选中快照</button>
+          <button id="handSnapDelete">删除选中快照</button>
+        </div>
+      </article>
+    </div>
+    <article class="card" id="graspReplayPage" hidden>
+      <div class="review-toolbar"><h2>抓取流程离线回放</h2><button id="graspReplayBack">返回调试中心</button></div>
+      <div class="replay-import">
+      <p>按接近、抓持、复查、提起、放置回看 TEST_ONLY 的显式标注。</p>
+      <form class="review-controls" id="graspReplayForm">
+        <label>抓取流程样例<input id="graspReplayFile" type="file" accept=".json,application/json" required></label>
+        <button>从头回放</button>
+      </form>
+      <p id="graspReplayStatus" role="status"></p>
+      <div class="buttons">
+        <button class="primary" id="graspReplaySample">打开离线样例（TEST_ONLY）</button>
+        <button id="graspReplayChooseTrial">选择同场 trial.json</button>
+      </div>
+      </div>
+      <div id="quickReplayGuide" hidden><h3>回看样例 · TEST_ONLY</h3><p>点下方的「首次接触」或「释放」，查看对应的原帧和反馈数值。</p><button id="showReplayTools">显示完整回放工具</button></div>
+      <p id="graspReplayTrialPath" style="overflow-wrap:anywhere"></p>
+      <section class="review-summary" id="graspReplayResult" hidden>
+        <h3 id="graspReplayStage"></h3>
+        <p id="graspReplayTime"></p>
+        <h4>标注证据</h4>
+        <ul id="graspReplayEvidence"></ul>
+        <p id="graspReplayReason" aria-live="polite"></p>
+        <div class="buttons"><button id="graspReplayPrevious">上一步</button><button id="graspReplayNext">下一步</button></div>
+        <div class="buttons"><button id="graspReplayOpenEvidence">回查本事件原始证据</button></div>
+        <p id="graspReplayEvidenceStatus" role="status"></p>
+        <div id="graspReplayOriginals"></div>
+      </section>
+      <section class="review-summary">
+        <h3>录像与外部反馈同步事件对照</h3>
+        <p>从同一相机和同一外部时钟各选两个可观察事件。结果供人工诊断。</p>
+        <p id="trialSyncStatus" role="status">请选择已结束试验的 trial.json。</p>
+        <p id="trialSyncResult" role="status"></p>
+        <div class="buttons" id="trialSyncSaved"></div>
+        <div class="buttons"><button id="trialSyncPractice" hidden>开始同步配对练习</button></div>
+        <form class="review-controls" id="trialSyncForm" hidden>
+          <label>事件名称<input id="trialSyncName" maxlength="240" required></label>
+          <label>相机<select id="trialSyncRole"><option value="palm">手心</option><option value="elbow">手肘</option><option value="single">单路</option></select></label>
+          <label>原帧号<input id="trialSyncFrame" type="number" min="0" required></label>
+          <label>反馈批次<select id="trialSyncBatch" required></select></label>
+          <label>样本序号<input id="trialSyncSample" type="number" min="1" required></label>
+          <button type="button" id="trialSyncPreview">预览原始证据</button>
+          <button id="trialSyncSave">保存同步事件</button>
+        </form>
+        <div id="trialSyncEvidence"></div>
+      </section>
+    </article>
+    <div class="stack" id="holdoutPage" hidden>
+      <article class="card">
+        <div class="review-toolbar"><h2>留出物体选指评测</h2><button id="holdoutBack">返回调试中心</button></div>
+        <div class="review-controls">
+          <label>留出物体<select id="holdoutObject"><option value="">选择有历史记录的物体</option></select></label>
+        </div>
+        <p id="holdoutStatus" role="status" aria-live="polite"></p>
+        <form class="buttons" id="holdoutDecisionFind">
+          <label>正式判定编号 <input id="holdoutDecisionSearch" required maxlength="32"></label>
+          <button>查判定</button>
+        </form>
+      </article>
+      <article class="card" id="holdoutDecisionReadCard">
+        <div class="review-toolbar"><h3>规则判定记录读取提示</h3><button id="holdoutDecisionReadRefresh">刷新判定记录</button></div>
+        <p id="holdoutDecisionReadStatus" role="status"></p>
+        <div class="holdout-table" id="holdoutDecisionReadIssues" hidden>
+          <table>
+            <thead><tr><th scope="col">文件名</th><th scope="col">读取异常</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="card">
+        <h3>现场准备</h3>
+        <form class="review-controls" id="holdoutPreparationForm">
+          <label>计划留出物体编号<input name="object_id" required maxlength="240"></label>
+          <label>摆位条件<input name="condition" required maxlength="240"></label>
+          <label>成功判据<input name="criterion" required maxlength="240"></label>
+          <button>查参考资料</button>
+        </form>
+        <p id="holdoutPreparationStatus" role="status"></p>
+        <div class="stack" id="holdoutPreparationResult" hidden></div>
+      </article>
+      <div class="stack" id="holdoutResult" hidden>
+        <article class="card">
+          <h3>现场规则判定记录</h3>
+          <p>按摆位和成功判据统计。拒判率只计有效正式判定。抓取成功率统计有执行证据的严格留出规则试验，包括登记功能上线前的试验。</p>
+          <div class="stack" id="holdoutFieldRule"></div>
+        </article>
+        <article class="card">
+          <h3>离线回放建议</h3>
+          <p>回放每次试验保存的起始观测。规则只使用其他物体的记录，所选物体在所有场次和摆位的记录均排除。</p>
+          <div class="stack" id="holdoutReplay"></div>
+        </article>
+        <article class="card">
+          <h3>实物对照</h3>
+          <p>按摆位条件、成功判据和试验模式分组。严格留出成功率只取明确标为留出且有动作下发或到位回读的试验。普通试验和旧记录另列。</p>
+          <div class="stack" id="holdoutComparison"></div>
+        </article>
+      </div>
+    </div>
+    <div class="stack" id="trialReviewPage" hidden>
+      <article class="card" id="trialReviewSearch">
+        <div class="review-toolbar"><h2>试验复盘</h2><button id="trialReviewBack">返回调试中心</button></div>
+        <form class="review-controls" id="trialReviewLookup">
+          <label>试验编号<input id="trialReviewId" required></label>
+          <button type="submit">查看详情</button>
+        </form>
+        <div class="review-controls">
+          <label>最近试验<select id="trialReviewRecent"><option value="">选择一次试验</option></select></label>
+          <button id="trialReviewRefresh">刷新列表</button>
+        </div>
+        <p id="trialReviewStatus" role="status" aria-live="polite"></p>
+      </article>
+      <article class="card" id="trialDecisionPage" hidden>
+        <div class="review-toolbar"><h2>正式判定详情</h2><button id="trialDecisionBack">返回</button></div>
+        <p id="trialDecisionReviewStatus" role="status"></p>
+        <div id="trialDecisionDetail"></div>
+      </article>
+      <article class="card" id="trialReviewDetail" hidden>
+        <div class="review-toolbar"><h2 id="trialReviewTitle" tabindex="-1"></h2><span id="trialReviewState" class="badge"></span></div>
+        <dl class="trial-meta" id="trialReviewMeta"></dl>
+        <section class="review-summary" id="trialReviewRule" hidden></section>
+        <div class="review-grid trial-outcomes">
+          <section class="review-summary"><h3>手部执行</h3><strong id="trialReviewExecution"></strong><p id="trialReviewAttempts"></p></section>
+          <section class="review-summary"><h3>人工观察</h3><strong id="trialReviewOutcome"></strong><p id="trialReviewNotes"></p></section>
+        </div>
+        <h3>动作时间线 <small>自试验开始</small></h3>
+        <ol id="trialReviewTimeline" class="trial-timeline"></ol>
+        <p id="trialReviewTimelineEmpty" hidden>没有已保存的动作事件。</p>
+        <details><summary>按采样时间回看外部反馈与手部动作</summary>
+          <p id="feedbackReplayStatus"></p><div class="holdout-table" id="feedbackReplayRows"></div>
+          <div class="buttons"><button id="feedbackEarlier">上一页</button><button id="feedbackLater">下一页</button></div>
+        </details>
+        <h3>录像资料</h3>
+        <ul id="trialReviewEvidence"></ul>
+        <p>录像与动作事件缺少可核验的对时关系，打开录像后可按原录像帧浏览。</p>
+        <button id="trialReviewOpenRecording">在录像评测中打开本次试验</button>
+      </article>
+    </div>
+    <article class="card" id="calReviewPage" hidden>
+      <div class="review-toolbar"><h2>相机标定与核验</h2><button id="calReviewBack">返回调试中心</button></div>
+      <p id="calReviewStatus" role="status"></p>
+      <div class="review-grid" id="calReviewRoles"></div>
+      <details id="calReviewLegacy" hidden><summary>历史单路标定（single）</summary><div id="calReviewLegacyList"></div></details>
+    </article>
+    <div class="stack" id="reviewPage" hidden>
+      <article class="card">
+        <div class="review-toolbar"><div><h2>录像评测</h2><p>打开双路录像的 session.json 或 trial.json，或载入已有标签。</p></div><button id="reviewBack">返回调试中心</button></div>
+        <div class="review-controls">
+          <button id="reviewChoose">选择双路录像</button>
+          <button id="reviewImport">载入已有标签</button>
+        </div>
+        <p id="reviewStatus" role="status" aria-live="polite"></p>
+        <p id="reviewRecording" class="review-path"></p>
+      </article>
+      <article class="card" id="reviewInspection" hidden>
+        <h2>双路录像采后检查</h2>
+        <p class="review-path" id="reviewInspectionPath"></p>
+        <section id="reviewInspectionTrial" class="review-summary" hidden>
+          <h3 id="reviewInspectionTrialId"></h3>
+          <div class="kv"><span>人工结果</span><strong id="reviewInspectionTrialOutcome"></strong></div>
+          <p id="reviewInspectionTrialNotes" hidden></p>
+        </section>
+        <p><strong id="reviewReadiness"></strong></p>
+        <p>真实识别效果待实拍及人工真值评测，毫米精度待独立尺测。</p>
+        <div class="review-grid" id="reviewInspectionRoles"></div>
+        <p id="reviewInspectionTiming"></p>
+        <ul id="reviewInspectionIssues" hidden></ul>
+        <div class="review-controls" id="reviewBeginControls" hidden>
+          <label>标注抽样帧对数 <input id="reviewCount" type="number" min="1" max="1000" value="12" required></label>
+          <button class="primary" id="reviewBegin">开始标注</button>
+        </div>
+      </article>
+      <article class="card" id="reviewEditor" hidden>
+        <div class="review-toolbar">
+          <div><h2 id="reviewPair"></h2><p id="reviewDelta"></p></div>
+          <div class="review-controls">
+            <button id="reviewPrevious">上一对</button><button id="reviewNext">下一对</button>
+            <button id="reviewSave">保存标注</button><button class="primary" id="reviewScore">运行评分</button>
+          </div>
+        </div>
+        <div class="review-controls review-options">
+          <label>画面 <select id="reviewRole"><option value="palm">手心</option><option value="elbow">手肘</option></select></label>
+          <label>标注项 <select id="reviewField"></select></label>
+          <label>本路画面场景 <select id="reviewScene"></select></label>
+        </div>
+        <div class="review-grid" id="reviewViews"></div>
+        <section class="review-summary" aria-label="双路目标身份">
+          <div class="review-controls"><label>双路目标身份 <select id="reviewIdentity" aria-describedby="reviewIdentityHint reviewIdentityState"></select></label>
+            <button id="reviewIdentityConfirm" hidden>确认旧结论适用于当前选区</button></div>
+          <p id="reviewIdentityHint">用「目标中心」在两路原图各点一个目标，再判断所选目标的身份。画面看不清时可直接选「画面不足以判断」。自动评分前请核对两路圈选的目标。</p>
+          <p id="reviewIdentityState" aria-live="polite"></p>
+          <details id="reviewIdentityHistory" hidden><summary>查看历史人工核验</summary><ul></ul></details>
+          <div class="review-controls">
+            <button id="reviewGeneratePredictions">从录像生成 ArUco 预测</button>
+            <button id="reviewPredictions">载入独立身份预测</button>
+            <button id="reviewClearPredictions" disabled>解除当前预测</button>
+          </div>
+          <p>逐帧对在两路原图圈出单一目标的可见区域，排除旁边物体和标记。归属看不清时，选「目标归属不清」。同一实物应在两路使用同一 ID，每件实物使用不同 ID。生成会读取本次抽样的全部帧对。</p>
+          <p id="reviewPredictionSource"></p>
+          <p id="reviewMarkerDecision" aria-live="polite"></p>
+          <p class="review-path" id="reviewPredictionPath"></p>
+        </section>
+        <details id="reviewFixed" class="review-summary">
+          <summary>固定手姿坐标核验</summary>
+          <p>保持手姿与参考系固定，至少取三个非共线拟合位置，再取独立位置检查。在评分前录入约定容差。</p>
+          <form id="reviewFixedSetup" class="review-controls">
+            <label>实体参考系 <input id="reviewFixedName" required></label>
+            <label>固定姿态说明 <input id="reviewFixedPose" required></label>
+            <label>观测角色 <select id="reviewFixedRole"><option value="palm">手心</option><option value="elbow">手肘</option></select></label>
+            <label>容差 (mm) <input id="reviewFixedTolerance" type="number" step="any" required></label>
+            <button type="submit">保存核验设置</button>
+            <button type="button" id="reviewFixedClear">清除设置</button>
+          </form>
+          <p id="reviewFixedLocation" aria-live="polite"></p>
+          <button type="button" id="reviewFixedSelectRole" hidden>切换到观测路</button>
+          <form id="reviewFixedPoint" class="review-controls" hidden>
+            <label>物体标记原点 <select id="reviewFixedSet"><option value="fit">拟合点</option><option value="check">独立检查点</option></select></label>
+            <label>X (mm) <input id="reviewFixedX" type="number" step="any" required></label>
+            <label>Y (mm) <input id="reviewFixedY" type="number" step="any" required></label>
+            <label>Z (mm) <input id="reviewFixedZ" type="number" step="any" required></label>
+            <button type="submit">保存本帧实测点</button>
+          </form>
+          <button type="button" id="reviewFixedDelete" hidden>删除本帧实测点</button>
+        </details>
+        <details id="reviewDynamicPose" class="review-summary">
+          <summary>动态坐标回放</summary>
+          <p>载入三维观测、臂位姿和安装关系。翻帧或切换手心、手肘，查看所选原帧的计算。</p>
+          <button id="reviewPoseImport">载入动态坐标样例</button>
+          <ul id="reviewPoseResult" class="review-fixed-checks" aria-live="polite"></ul>
+        </details>
+        <p id="reviewLabelsPath" class="review-path"></p>
+      </article>
+      <article class="card" id="reviewReport" hidden>
+        <div class="review-toolbar">
+          <div><h2>评分结果</h2><p id="reviewCoverage"></p></div>
+          <button id="reviewOpen">打开结果目录</button>
+        </div>
+        <div class="review-grid" id="reviewMetrics"></div>
+        <details><summary>按画面场景查看目标识别结果</summary><div id="reviewScenes" class="holdout-table"></div></details>
+        <section class="review-summary" id="reviewIdentityReport" aria-label="双路目标身份人工核验">
+          <h3>双路目标身份人工核验</h3>
+          <p id="reviewIdentityCounts"></p>
+          <div id="reviewIdentityRows" class="holdout-table"></div>
+        </section>
+        <section class="review-summary" id="reviewPredictionReport" hidden>
+          <h3>双路目标身份自动评测</h3>
+          <div id="reviewPredictionCoverage" hidden>
+            <p id="reviewPredictionCoverageCounts"></p>
+            <p id="reviewPredictionCoverageHint" hidden>预测与待评帧对完全错开，请核对手心、手肘的原录像帧号及配对。</p>
+            <ul id="reviewUnmatchedPredictions" hidden></ul>
+            <section id="reviewUnmatchedPreview" aria-labelledby="reviewUnmatchedPreviewTitle" hidden>
+              <div class="review-toolbar">
+                <h4 id="reviewUnmatchedPreviewTitle">未匹配预测原帧</h4>
+                <button id="reviewCloseUnmatchedPreview" type="button">关闭原帧预览</button>
+              </div>
+              <div id="reviewUnmatchedImages" class="review-grid"></div>
+            </section>
+          </div>
+          <p id="reviewPredictionCounts"></p>
+          <div id="reviewPredictionRows" class="holdout-table"></div>
+        </section>
+        <section id="reviewFixedReport" aria-label="固定手姿坐标核验结果">
+          <h3>固定手姿坐标核验</h3>
+          <p id="reviewMillimeters"></p>
+          <p id="reviewFixedTransform"></p>
+          <ul id="reviewFixedChecks" class="review-fixed-checks"></ul>
+        </section>
+        <details id="reviewFailures" open><summary>失败记录</summary><div id="reviewFailureList"></div></details>
+        <p id="reviewReportPath" class="review-path"></p>
+      </article>
+    </div>
+  </section>
+  <section class="page" id="intrinsics" hidden></section>
+  <section class="page" id="dual" hidden>
+    <div class="notice" data-zh="笔记本双路采集：手心与手肘独立绑定。这里只比较电脑收帧时间，不代表硬件同步或空间融合；" data-en="Laptop dual capture: palm and elbow are independently bound. PC read times are compared; this is not hardware synchronization or spatial fusion."></div>
+    <article class="card"><div class="card-head"><span class="icon-tile glyph">&#xE714;</span><div><h2 data-zh="双视角会话" data-en="Dual-view session"></h2><p data-zh="按实物标签选择两路相机；本地录像用于回放评测。" data-en="Choose a camera or recorded video for each role. Replays are for software debugging, not live physical observations."></p></div></div>
+      <div class="controls"><label><span data-zh="收帧比较时间窗 / ms" data-en="Read-time comparison window / ms"></span><input id="dualWindow" type="number" min="1" max="2000" value="100"></label></div>
+      <div class="buttons"><button id="dualStart" class="primary" data-zh="开始双路观察" data-en="Start both streams"></button><button id="dualStop" data-zh="停止两路" data-en="Stop both"></button><button id="dualRecord" data-zh="开始无损录像" data-en="Start lossless recording"></button><button id="dualRecordStop" data-zh="结束录像" data-en="Finish recording"></button></div>
+      <p id="dualPair" role="status"></p><p id="dualRecordPath"></p>
+      <p data-zh="无损FFV1视频保留原分辨率；每帧收帧时间另存frames.jsonl，以该时间表为准，不用AVI播放帧率冒充真实采集节奏。开始双路会停止原单路观察，反之亦然。" data-en="Lossless FFV1 preserves native resolution. Authoritative read times are saved per frame in frames.jsonl, not inferred from AVI playback rate. Dual and single observation modes are mutually exclusive."></p>
+    </article>
+    <div class="dual-grid" id="dualStreams"></div>
+    <article class="card"><h2 data-zh="记录与接入说明" data-en="Recording & connection notes"></h2><p data-zh="录像保存在本项目logs/object_grasp/dual_sessions/，两路分别保存视频与时间索引，并记录角色配置及本次手指能力快照。未启动录像时不保存逐帧图像。同一相机编号不能同时分配给两路；实际设备编号须人工核对。" data-en="Recordings go to this project's logs/object_grasp/dual_sessions/. Each role has its own video and time index; session settings and the capability profile are saved. No per-frame files are saved until recording starts. A camera index cannot be bound twice; verify actual device identity manually."></p></article>
+  </section>
+  <section class="page" id="capability" hidden>
+    <div class="notice" data-zh="四根可控手指、六个驱动通道。这里配置后续规划可用的手指，不修改原人手映射、不发送电机指令，也不代表动作范围已实测。" data-en="Four controllable fingers, six drive channels. This profile selects fingers available to future planning; it does not alter human-hand mapping, send motor commands or certify measured motion limits."></div>
+    <article class="card"><div class="card-head"><span class="icon-tile glyph">&#xE771;</span><div><h2 data-zh="手指能力配置" data-en="Finger capability profile"></h2><p id="capCounts"></p></div></div><div id="capFingers"></div>
+      <label><span data-zh="配置备注（最多500字）" data-en="Profile note (up to 500 characters)"></span><textarea id="capNote" class="cap-note" maxlength="500"></textarea></label>
+      <div class="buttons"><button id="capSave" class="primary" data-zh="保存规划能力配置" data-en="Save planning profile"></button></div><p id="capSavePath"></p>
+    </article>
+    <article class="card"><h2 data-zh="选指规划的边界" data-en="Finger planning boundaries"></h2><p data-zh="拇指三个通道是一根手指的协调驱动，不能算三根手指。食指、中指、无名指各一通道；不额外假定小指通道。当前没有已实测的抓取模板，姿态识别、材质预测与自主策略仍需后续数据和验证。" data-en="The thumb's three channels coordinate one finger, not three fingers. Index, middle and ring each have one channel; no little-finger channel is assumed. No grasp templates are physically validated yet. Pose recognition, material prediction and autonomous strategies require later data and validation."></p></article>
+  </section>
+  <section class="page" id="observe" hidden>
+    <div class="notice" data-zh="实机动作在“实机抓取”页操作。未标定时只显示像素；毫米值是标定平面的投影，不是机器人坐标或物体高度。" data-en="Use Physical grasp to operate the hand. Uncalibrated results are pixels; millimetres are plane projections, not robot coordinates or object height."></div>
+    <div class="workspace">
+      <article class="card camera-card"><div class="card-head"><span class="icon-tile glyph">&#xE714;</span><div><h2 data-zh="目标观察" data-en="Target observation"></h2><p id="detectorDescription" data-zh="识别红、绿、蓝色区域；不进行通用物体类别识别。" data-en="Detect red, green or blue regions; not general semantic object recognition."></p></div></div>
+        <div class="video-wrap"><canvas id="view" width="800" height="500" aria-label="相机画面与四点标定 / Camera and calibration"></canvas><div id="empty" data-zh="选择画面来源，然后开始观察" data-en="Choose a source, then start observing"></div></div>
+        <div class="toolbar"><span id="frameInfo" class="muted"></span><span id="pointCount" class="muted"></span></div>
+        <div id="frameWarning" class="notice" role="status" hidden></div>
+        <p id="singleCameraRoleStatus" role="status"></p>
+        <div class="controls"><label><span data-zh="画面来源" data-en="Source"></span><select id="source"><option value="camera" data-zh="摄像头" data-en="Camera"></option></select></label><label id="cameraLabel" hidden><span data-zh="相机编号" data-en="Camera index"></span><input id="camera" type="number" min="0" max="32" value="0"></label><label><span data-zh="目标颜色" data-en="Target colour"></span><select id="colour"><option value="red" data-zh="红色" data-en="Red"></option><option value="green" data-zh="绿色" data-en="Green"></option><option value="blue" data-zh="蓝色" data-en="Blue"></option></select></label></div>
+        <div class="buttons"><button id="start" class="primary" data-zh="开始观察" data-en="Start observing"></button><button id="singleCheckCameraRole" hidden>确认实时画面属于所选通道</button><button id="stopSource" data-zh="停止画面" data-en="Stop source"></button></div>
+        <div class="controls"><label><span data-zh="检测方式（开始观察时应用）" data-en="Detector (applied on start)"></span><select id="detector"><option value="hsv" data-zh="颜色区域 HSV" data-en="Colour regions HSV"></option><option value="yolo" data-zh="YOLO 物体识别 · CPU" data-en="YOLO objects · CPU"></option></select></label></div>
+        <div id="yoloOptions" hidden>
+          <div class="controls"><label><span data-zh="目标类别英文名，例如 bottle / cup / person" data-en="Target class, e.g. bottle / cup / person"></span><input id="targetClass" value="bottle" list="modelClasses" maxlength="80"><datalist id="modelClasses"></datalist></label></div>
+          <p data-zh="使用旧项目权重的独立副本，通过既有yolov8_cap环境推理。输入类别必须存在于模型中；默认权重不包含软体手专用类别。首次加载可能稍慢。" data-en="Uses a copied checkpoint in the existing isolated yolov8_cap runtime. The class must exist in the model; default weights have no soft-hand-specific class. First load may take a moment."></p>
+          <div class="controls"><label><span data-zh="ArUco几何（可选）" data-en="ArUco geometry (optional)"></span><select id="cameraCalibration"><option value="" data-zh="未启用：旧试验标定不可信" data-en="Disabled: old trial calibration is untrusted"></option><option value="camera_measured.npz" data-zh="使用新实测 camera_measured.npz" data-en="Use new measured camera_measured.npz"></option></select></label><label><span data-zh="标记黑框实测边长 / mm" data-en="Measured marker black-square side / mm"></span><input id="markerSize" type="number" min="0" step="any" placeholder="mm"></label></div>
+          <label class="check"><input id="cameraGeometryConfirmed" type="checkbox"><span data-zh="新标定已独立核验，对应当前物理相机、分辨率和焦距；标记为平整刚性DICT_4X4_50。" data-en="New calibration is independently checked and matches this physical camera, resolution and focus; markers are flat rigid DICT_4X4_50 squares."></span></label>
+        </div>
+        <p id="detectorState"></p>
+        <p data-zh="IMX219须已通过匹配的主控、驱动或采集设备提供图像。这里的相机编号不等于MIPI/CSI接口号。" data-en="IMX219 needs a compatible host, driver or capture device. Camera indices are not MIPI/CSI port numbers."></p>
+      </article>
+      <div class="stack">
+        <article class="card"><div class="card-head"><span class="icon-tile glyph">&#xE945;</span><div><h2 data-zh="当前位置" data-en="Current position"></h2><p id="targetState"></p></div></div><div class="metrics"><div><span data-zh="图像坐标 / px" data-en="Image coordinates / px"></span><strong id="pixel">—</strong></div><div><span data-zh="平面投影 / mm" data-en="Plane projection / mm"></span><strong id="position">—</strong></div></div><p id="locationReason"></p><div class="kv"><span data-zh="识别方法" data-en="Detector"></span><span id="activeDetector">HSV</span></div><div class="kv"><span data-zh="实机抓取结果" data-en="Physical grasp result"></span><span data-zh="未验证" data-en="Not verified"></span></div></article>
+        <article class="card" id="calibrationCard"><div class="card-head"><span class="icon-tile glyph">&#xE713;</span><div><h2 data-zh="四点平面标定" data-en="Four-point plane mapping"></h2><p id="calibrationState"></p></div></div>
+          <p data-zh="固定相机，在同一平面摆放实测矩形。冻结画面后按左上→右上→右下→左下点击；左上为原点，右为+X，下为+Y。" data-en="Fix the camera and measure a planar rectangle. Freeze the image, click TL → TR → BR → BL. Origin is TL, +X right, +Y down."></p>
+          <div class="buttons"><button id="pick" data-zh="冻结画面并选点" data-en="Freeze & select corners"></button><button id="cancelPick" data-zh="取消选点" data-en="Cancel selection" hidden></button></div>
+          <div class="controls"><label><span data-zh="实测宽度 / mm" data-en="Measured width / mm"></span><input id="width" type="number" min="0" step="any" placeholder="mm"></label><label><span data-zh="实测高度 / mm" data-en="Measured height / mm"></span><input id="height" type="number" min="0" step="any" placeholder="mm"></label></div>
+          <label class="check"><input id="planeConfirmed" type="checkbox"><span data-zh="相机已固定，尺寸为实测，目标定位点位于该平面。" data-en="Camera is fixed, dimensions are measured, and the target point lies on this plane."></span></label>
+          <div class="buttons"><button id="applyCalibration" class="primary" data-zh="应用四点映射" data-en="Apply plane mapping"></button><button id="clearCalibration" data-zh="清除标定" data-en="Clear calibration"></button></div>
+          <p data-zh="本工具提供四点平面映射，不替代镜头内参/畸变标定。移动相机或改变焦距后须清除并重做；换来源、重开画面或改分辨率会自动清除。参数仅本次会话有效，精度须用独立测点验证。" data-en="This plane mapping does not replace lens calibration. Clear it after moving the camera or changing focus. Source, restart or resolution changes clear it automatically. Session only; validate using independent points."></p>
+        </article>
+        <article class="card"><h2 data-zh="ArUco 标记观测" data-en="ArUco marker observations"></h2><p data-zh="只输出标记中心的相机坐标；不自动认定标记属于某个YOLO物体，不等于机器人抓取位姿。旧试验内参不参与运行。" data-en="Camera coordinates of marker centres only. No automatic association to YOLO objects, and no robot grasp pose. Old trial intrinsics are excluded."></p><div id="markerResults"></div></article>
+        <article class="card" id="validationCard"><div class="card-head"><span class="icon-tile glyph">&#xE9D9;</span><div><h2 data-zh="独立测点核验" data-en="Independent checkpoints"></h2><p id="validationState"></p></div></div>
+          <p data-zh="映射后，在同一平面另选已实测位置的标记点。冻结画面点击该点，填写相对左上原点的X、Y坐标。建议分散检查3～5处，不要重复四角；核验不会修改映射。" data-en="After mapping, measure separate markers on the same plane. Freeze and click one, then enter its measured X/Y from the top-left origin. Check 3–5 spread-out points, not the fitted corners. Checks do not alter the mapping."></p>
+          <div class="buttons"><button id="pickCheck" data-zh="冻结画面并选核验点" data-en="Freeze & select checkpoint"></button></div>
+          <div class="controls"><label><span data-zh="实测X / mm" data-en="Measured X / mm"></span><input id="checkX" type="number" min="0" step="any" placeholder="mm"></label><label><span data-zh="实测Y / mm" data-en="Measured Y / mm"></span><input id="checkY" type="number" min="0" step="any" placeholder="mm"></label></div>
+          <div class="buttons"><button id="applyCheck" class="primary" data-zh="记录测点误差" data-en="Record checkpoint error"></button><button id="clearChecks" data-zh="清空核验记录" data-en="Clear checkpoints"></button></div>
+          <div id="checkResults" aria-live="polite"></div>
+          <p data-zh="显示最大误差与均方根误差（RMSE），不自动判定精度达标。实机容许误差须按抓取任务确定。重新标定会清空核验记录；保存本次记录可保留各测点。" data-en="Reports maximum error and RMSE, without certifying accuracy. Physical tolerances depend on the grasp task. Remapping clears checks. Save a session record to retain each point."></p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="page" id="agent" hidden>
+    <article class="card"><h2>抓取主相机</h2>
+      <div class="controls"><label>默认相机<select id="preferredCamera" disabled><option value="" disabled>请选择相机</option><option value="palm">手心相机</option><option value="elbow">手肘相机</option></select></label></div>
+      <p id="preferredCameraStatus" role="status"></p>
+      <div class="buttons"><button id="preferredCameraOpen" class="primary" disabled>打开所选相机</button><button id="preferredCameraBind" disabled>设置设备编号</button></div>
+    </article>
+    <p id="liveTrial" role="status"></p>
+    <article class="card"><h2>手部实机调试</h2>
+      <p>接入六路 HLS 控制。手部姿态按本次连接的基准采集，运动需要逐次确认。</p>
+      <div class="controls"><label>串口<select id="handPort"></select></label><label>姿态名称<input id="handPose" maxlength="64"></label></div>
+      <fieldset id="poseFingers"><legend>采集姿态时参与的手指</legend><label><input type="checkbox" value="thumb">拇指</label><label><input type="checkbox" value="index">食指</label><label><input type="checkbox" value="middle">中指</label><label><input type="checkbox" value="ring">无名指</label></fieldset><div class="buttons"><button id="handPorts">刷新串口</button><button id="handConnect">连接并读基准</button><button id="handRead">读取反馈</button><button id="handCapture">记录当前姿态</button><label>登记配置中的实测端点<select id="handEndpoint"><option value="open">张开</option><option value="closed">闭合</option></select></label><button id="handRegister">登记端点姿态</button><button id="handPlay">调用实测姿态</button><button id="handDisconnect">断开</button></div>
+      <p id="handStatus"></p><pre id="handOutput" style="white-space:pre-wrap"></pre>
+    </article>
+    <article class="card"><h2>实物台架试验</h2>
+    <div class="controls">
+      <label>物体编号<input id="trialObject"></label><label>起始条件<input id="trialCondition"></label><label>成功标准<input id="trialCriterion"></label>
+      <label>已知材质<input id="trialMaterial" placeholder="未知可留空"></label><label>试验模式<select id="trialMode"><option value="ordinary">普通试验</option><option value="holdout">留出物体试验</option></select></label><label>实验策略<select id="trialPolicy"><option value="fixed">固定模板</option><option value="rule">规则选指</option><option value="llm">模型辅助</option></select></label>
+      <label>本场录像<select id="trialRecordingMode"><option value="dedicated">为本场新建录像（结束并保留预录）</option><option value="reuse">沿用已有录像（外部会话）</option></select></label>
+    </div><div class="buttons"><label>允许重试次数<input id="trialLimit" type="number" min="0" value="0"></label><button id="trialModel">让模型选择姿态或复查反馈</button><button id="trialSuggest">按同条件试验推荐姿态</button><button class="primary" id="trialStart">开始实物抓取</button></div>
+    <p id="trialModeNote" hidden>规则选指只参考其他物体的记录，排除当前物体的所有场次、策略和摆位。固定模板侧使用你确认的实测模板。</p>
+    <p id="trialProposal" role="status" aria-live="polite"></p>
+    <div id="trialRuleDecision" hidden>
+      <div class="buttons"><button id="trialRegisterDecision">登记正式判定</button><button id="trialNextDecision" disabled>准备下一次独立重复</button></div>
+      <label>正式判定编号<input id="trialDecisionId" placeholder="可粘贴已登记且未使用的建议编号"></label>
+      <p id="trialDecisionStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="controls"><label>实物结果<select id="trialOutcome"><option value="unknown">未知</option><option value="success">成功</option><option value="failure">失败</option></select></label><label>重试次数<input id="trialRetries" type="number" value="0" min="0"></label><label>掉落情况<select id="trialDropped"><option value="">未知</option><option value="true">发生掉落</option><option value="false">未观察到掉落</option></select></label><label>现场记录<input id="trialNotes"></label></div>
+    <label>额外人工介入次数（如试验中人工扶正物体，常规开始确认和结果登记不计）<input id="trialInterventions" type="number" min="0" step="1" placeholder="未知可留空"></label>
+    <label>当前试验编号<input id="trialId" readonly placeholder="无进行中的试验"></label>
+    <div class="buttons"><button id="trialReobserve" disabled>重新确认同一实物</button><button id="trialFinish" disabled>记录人工核验结果</button><button id="trialReport">查看分组统计</button></div>
+    <label>历史试验编号<input id="trialHistoryId"></label><button id="trialLookup">查单次试验</button>
+    <details><summary>附加外部反馈样本</summary><p>试验进行中可导入已对时的 JSON，elapsed_s 从本次试验开始计时。传感器类型与单位由数据提供方填写。</p><label>数据来源<input id="feedbackSource"></label><label>样本文件<input id="feedbackFile" type="file" accept=".json"></label><button id="attachFeedback">附加至当前试验</button></details><pre id="trialOutput" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+    </article>
+  </section>
+  <section class="page" id="records" hidden>
+    <article class="card" id="trialReadCard">
+      <h2 data-zh="试验记录读取提示" data-en="Trial record read warnings"></h2>
+      <button id="trialReadRefresh" data-zh="刷新读取提示" data-en="Refresh read warnings"></button>
+      <p id="trialReadStatus" role="status"></p>
+      <div class="holdout-table" id="trialReadIssues"></div>
+    </article>
+    <article class="card">
+      <h2 data-zh="抓取策略对照" data-en="Grasp strategy comparison"></h2>
+      <p data-zh="按物体、摆位、成功判据和试验模式分别统计。成功次数的分母包含已结束且结果未知的试验。" data-en="Compare policies within the same object, setup, success criterion and trial mode. Totals include completed trials with an unknown outcome."></p>
+      <div class="review-controls"><label><span data-zh="资料范围" data-en="Record scope"></span><select id="policyScope"><option value="official" data-zh="正式记录" data-en="Official records"></option><option value="test_only">TEST_ONLY</option></select></label>
+        <button id="policyCompare" data-zh="查看策略对照" data-en="Compare strategies"></button>
+        <button id="policyExport" data-zh="导出最新对照 JSON" data-en="Export latest comparison JSON"></button></div>
+      <p id="policyStatus" role="status" aria-live="polite"></p><div class="holdout-table" id="policyRows"></div>
+      <p id="policyExportStatus" role="status"></p>
+    </article>
+    <article class="card">
+      <h2>离线检查外部反馈样本</h2>
+      <p>接受 JSON 样本数组，每条填写 elapsed_s、channel、unit 和 value。用于同步事件对照时，上传含 samples 和 external_clock（id、unit）的对象，并为每条样本保留原始 timestamp。大整数时间戳请用十进制文本。</p>
+      <form id="feedbackPreviewForm" class="review-controls">
+        <label>数据来源<input id="feedbackPreviewSource" required></label>
+        <label>样本文件<input type="file" accept=".json" id="feedbackPreviewFile" required></label>
+        <button type="submit">检查样本</button>
+      </form>
+      <p id="feedbackPreviewStatus" role="status"></p><div class="holdout-table" id="feedbackPreviewRows"></div>
+    </article>
+    <article class="card">
+      <h2 data-zh="按试验编号导出" data-en="Export trial by ID"></h2>
+      <p data-zh="JSON 保存单次试验与录像索引。ZIP 同时带上可用录像和时间索引，解压后在录像评测中打开 trial.json。缺失文件列在 manifest.json。" data-en="JSON saves the trial and evidence index. ZIP includes available recordings and timestamps. Extract and open trial.json in recording review. See manifest.json for missing files."></p>
+      <form class="review-controls" id="trialExportForm">
+        <label><span data-zh="试验编号" data-en="Trial ID"></span><input id="trialExportId" required></label>
+        <button type="button" id="trialExportLookup" data-zh="查单次试验" data-en="View trial"></button>
+        <button type="submit" id="trialExportSave" data-zh="导出记录" data-en="Export record"></button>
+        <button type="submit" id="trialExportBundle" data-zh="连同录像导出 ZIP" data-en="Export with recordings (ZIP)"></button>
+      </form>
+      <p id="trialExportStatus" role="status" aria-live="polite"></p>
+    </article>
+    <article class="card"><div class="card-head"><span class="icon-tile glyph">&#xE772;</span><div><h2 data-zh="事件与实验记录" data-en="Events & experiment records"></h2><p data-zh="记录画面来源、标定、目标和证据来源；最近300条事件。" data-en="Source, calibration, target and evidence provenance; latest 300 events."></p></div></div><div class="buttons"><button id="save" class="primary" data-zh="保存本次记录" data-en="Save session record"></button></div><p id="savePath"></p><div id="events" role="log"></div></article>
+    <article class="card"><h2 data-zh="现场核验项目" data-en="Field verification"></h2><div class="row"><strong data-zh="相机与标定" data-en="Camera & calibration"></strong><span data-zh="确认IMX219采集接口、固定安装、镜头畸变和独立测点误差。" data-en="Confirm the IMX219 capture path, fixed mount, lens distortion and independent point errors."></span></div><div class="row"><strong data-zh="机械臂" data-en="Robot arm"></strong><span data-zh="提供控制SDK、末端位姿、坐标变换、工具中心点和实测动作范围。" data-en="Provide the SDK, end-effector pose, frame transforms, TCP and measured motion limits."></span></div><div class="row"><strong data-zh="触觉与结果反馈" data-en="Tactile & outcome feedback"></strong><span data-zh="明确数据单位、传感器位置、时间戳，以及抓稳和掉落的判据。" data-en="Define units, sensor placement, timestamps and evidence for holding or dropping."></span></div></article>
+  </section>
+</main></div><div id="toast" role="status" hidden></div></body></html>

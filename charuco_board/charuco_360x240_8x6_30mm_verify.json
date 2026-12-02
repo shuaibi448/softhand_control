@@ -1,0 +1,211 @@
+﻿{
+  "spec": {
+    "width_mm": 360.0,
+    "height_mm": 240.0,
+    "squares_x": 8,
+    "squares_y": 6,
+    "square_mm": 30.0,
+    "marker_mm": 22.5,
+    "dictionary": "DICT_4X4_50",
+    "margin_mm": null,
+    "claimed_format": "A3",
+    "scale_px_per_mm": 20.0,
+    "legacy_pattern": true,
+    "verify_bar_mm": 0.0,
+    "substrate": "氧化铝陶瓷 (Al2O3)，抛光/研平面",
+    "flatness_mm": 0.02,
+    "surface": "哑光 / 防眩光，黑白高对比"
+  },
+  "geometry": {
+    "pattern_w_mm": 240.0,
+    "pattern_h_mm": 180.0,
+    "offset_x_mm": 60.0,
+    "offset_y_mm": 30.0,
+    "margin_x_mm": 60.0,
+    "margin_y_mm": 30.0,
+    "width_px": 7200,
+    "height_px": 4800,
+    "square_px": 600,
+    "marker_px": 450,
+    "module_mm": 3.75,
+    "marker_count": 24,
+    "corner_cols": 7,
+    "corner_rows": 5
+  },
+  "checks": [
+    {
+      "name": "图像尺寸 / image size",
+      "ok": true,
+      "expected": [
+        7200,
+        4800
+      ],
+      "actual": [
+        7200,
+        4800
+      ],
+      "unit": "px",
+      "tolerance": 1.0,
+      "error": 0.0
+    },
+    {
+      "name": "声明尺寸 / declared mm",
+      "ok": true,
+      "expected": [
+        360.0,
+        240.0
+      ],
+      "actual": [
+        360.0,
+        240.0
+      ],
+      "unit": "mm",
+      "tolerance": 0.0001,
+      "error": 0.0
+    },
+    {
+      "name": "图案外框 / inked extent",
+      "ok": true,
+      "expected": [
+        1200,
+        600,
+        5999,
+        4199
+      ],
+      "actual": [
+        1200,
+        600,
+        5999,
+        4199
+      ],
+      "unit": "px",
+      "tolerance": 1.0,
+      "error": 0.0
+    },
+    {
+      "name": "marker 数量 / marker count",
+      "ok": true,
+      "expected": 24,
+      "actual": 24,
+      "unit": "个",
+      "tolerance": 0,
+      "error": 0.0
+    },
+    {
+      "name": "marker ID 完整 / all ids found",
+      "ok": true,
+      "expected": 0,
+      "actual": 0,
+      "unit": "个缺",
+      "tolerance": 0,
+      "error": 0.0
+    },
+    {
+      "name": "marker 边长 / marker size",
+      "ok": true,
+      "expected": [
+        450,
+        450
+      ],
+      "actual": [
+        450.0,
+        450.0
+      ],
+      "unit": "px",
+      "tolerance": 2.0,
+      "error": 0.0
+    },
+    {
+      "name": "marker 中心偏差 / marker offset",
+      "ok": true,
+      "expected": [
+        0.0,
+        0.0
+      ],
+      "actual": [
+        0.0,
+        0.0
+      ],
+      "unit": "px",
+      "tolerance": 1.5,
+      "error": 0.0
+    }
+  ],
+  "ok": true,
+  "blocking": false,
+  "conflicts": [
+    {
+      "code": "FORMAT",
+      "level": "conflict",
+      "message": "标注为 A3，但 360×240mm 并不是 A3：A3 是 420×297mm，长短边各差 -60 / -57mm。 / Labelled A3, but the sheet is not A3.",
+      "detail": {
+        "claimed": "A3",
+        "standard": [
+          420.0,
+          297.0
+        ],
+        "actual": [
+          360.0,
+          240.0
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "code": "FORMAT",
+      "level": "conflict",
+      "message": "标注为 A3，但 360×240mm 并不是 A3：A3 是 420×297mm，长短边各差 -60 / -57mm。 / Labelled A3, but the sheet is not A3.",
+      "detail": {
+        "claimed": "A3",
+        "standard": [
+          420.0,
+          297.0
+        ],
+        "actual": [
+          360.0,
+          240.0
+        ]
+      }
+    },
+    {
+      "code": "MARKER_RATIO",
+      "level": "info",
+      "message": "marker/方格 = 0.750，四周白边 3.75mm/侧",
+      "detail": null
+    },
+    {
+      "code": "DICTIONARY",
+      "level": "info",
+      "message": "用 24/50 个 marker；前 24 号最小汉明距离 5 位（整字典 4 位）",
+      "detail": null
+    },
+    {
+      "code": "RASTER",
+      "level": "info",
+      "message": "20 px/mm ≈ 508 dpi；方格 600px、marker 450px、模块 3.75mm，均为整数像素",
+      "detail": null
+    },
+    {
+      "code": "FLATNESS",
+      "level": "info",
+      "message": "平面度 0.02mm 在 240mm 跨度上相当于 0.0048°；手持或夹持变形不受该指标约束，必须由平整支撑面保证",
+      "detail": null
+    },
+    {
+      "code": "MANUFACTURING",
+      "level": "info",
+      "message": "厚度及公差、倒角、安装孔位、印刷位置公差、光泽度/对比度指标均未指定 —— 交付厂家前需补，见规格说明「待确认」",
+      "detail": null
+    }
+  ],
+  "pixels": [
+    7200,
+    4800
+  ],
+  "scale_px_per_mm": 20.0,
+  "sha256": "ea44aa05d48adb9504af534cefabd6e6ed521707ab12ed464c68023bd2f04766",
+  "path": "charuco_board/charuco_360x240_8x6_30mm.png",
+  "opencv": "5.0.0",
+  "generated_at": "2026-11-18T11:55:02+08:00"
+}

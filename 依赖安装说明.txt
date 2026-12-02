@@ -1,0 +1,65 @@
+﻿Project16 手势软体手映射——依赖与环境说明
+原环境记录：2026-10-24；安装入口与安装包目录复核：2026-11-28
+
+一、当前安装情况
+用户最终确定的 Miniconda 环境名：shoushi（手势）。
+已创建并安装全部32项固定运行/测试依赖，Python 3.11.15（v1.2.0 界面重构新增 pywebview 及其依赖）。
+环境路径：%USERPROFILE%\miniconda3\envs\shoushi
+实际执行 pip check：No broken requirements found。
+旧项目 .venv 保留作为回退；VS Code配置和双击入口均优先使用shoushi。
+
+二、运行所需依赖
+mediapipe==1.1.1                  手部关键点与手势识别
+numpy==2.4.6                     数值与映射计算
+opencv-contrib-python==5.0.0.93   摄像头、视频和图像处理
+Pillow==13.0.0                   桌面界面图像显示
+pyserial==3.5                    HLS 串口通信
+pywebview==6.2.1                 桌面窗口（调用系统 WebView2 渲染界面）
+
+以上6项直接依赖与全部间接、测试依赖已统一固定在 requirements.txt（共32项 = 7项直接/测试 + 25项传递，均为当前已验证版本）。
+界面渲染由 pywebview 调用系统 WebView2（Win11 自带），不需要安装浏览器内核。
+本地模型 models/gesture_recognizer.task 已下载，启动不需要重新下载。
+
+三、开发测试依赖
+pytest==9.1.1
+pytest 与运行依赖同在 requirements.txt（原 requirements-dev.txt / requirements-lock.txt 已于2026-10-25合并入内）。
+本次复核 downloads 中没有 wheel；当前维护入口从联网镜像安装。
+
+四、环境已创建，日常使用
+在 Anaconda Prompt 中执行：
+
+conda activate shoushi
+cd /d 本仓库根目录
+python -s main.py
+
+环境已保存 PYTHONNOUSERSITE=1，激活后会屏蔽用户级Python包。
+命令中的 -s 也提供同样隔离，避免用户级包混入或被pip改动。
+
+维护依赖或完整复现当前运行和测试包版本：
+tools\install_offline.bat
+
+新电脑没有该环境时，先创建，再执行上述安装命令：
+conda create -n shoushi python=3.11 pip
+conda env config vars set PYTHONNOUSERSITE=1 -n shoushi
+conda activate shoushi
+
+Python 本体由 conda 准备，维护脚本按 requirements.txt 安装固定版本。
+
+五、检查与运行
+在选定的环境中执行：
+python -s -m pip check
+python -s main.py --check
+python -s main.py
+
+main.py --check 不会打开摄像头、连接串口或发送动作。
+
+六、VS Code 选择解释器
+现在应选择的解释器：
+%USERPROFILE%\miniconda3\envs\shoushi\python.exe
+
+VS Code：Ctrl+Shift+P → Python: 选择解释器 → 输入解释器路径。
+使用选定解释器运行 main.py。
+建议用VS Code打开本Project16文件夹，项目内.vscode配置会生效。
+如果以前手动选过其他解释器，仍需按上面步骤选一次shoushi。
+F5调试配置名为“手势软体手 · shoushi”。
+启动.bat自动激活shoushi后运行；缺少它时才回退到保留的.venv。

@@ -1,0 +1,24 @@
+{
+  "copied_on": "2026-10-28",
+  "assets": [
+    {
+      "copy": "object_grasp/assets/yolov8n.pt",
+      "source": "../yolov8_/ultralytics_yolov8/yolov8n.pt",
+      "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+      "source_unchanged": true
+    },
+    {
+      "copy": "object_grasp/legacy_geometry.py",
+      "source": "../yolov8_/soft_arm_vision/vision_common.py",
+      "sha256": "952db607ddeccc14d00c77015fdfb1d61eebcb4d822bbe8f4b81028b1cc61216",
+      "source_unchanged": true
+    },
+    {
+      "copy": "object_grasp/assets/ULTRALYTICS_LICENSE.txt",
+      "source": "../yolov8_/ultralytics_yolov8/LICENSE",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "source_unchanged": true
+    }
+  ],
+  "old_trial_calibration_excluded": true
+}

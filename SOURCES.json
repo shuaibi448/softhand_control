@@ -1,0 +1,223 @@
+{
+  "recorded_date": "2026-10-23",
+  "copied_files": [
+    {
+      "source": "Projects/Project10_软体手控制/5.13.py",
+      "destination": "vendor/project10/control_core.py",
+      "sha256": "9190eaa57a3be3127950f50c846a6fd3856b2bb2c82fd2497d415a4f0e3d6ade",
+      "source_sha256": "e3113d3303c84daca2f85cdb6f319b0295166c4e046be02ab2836089e866c07c",
+      "local_modifications": "2026-10-23: reject incomplete second feedback and recheck cancellation before position dispatch. 2026-12-02: recheck cancellation at reset packet dispatch and honor an explicit reset speed."
+    },
+    {
+      "source": "Projects/Project10_软体手控制/config/servo_grip_config.json",
+      "destination": "vendor/project10/config/servo_grip_config.json",
+      "sha256": "23eb761dabb75361677d86d8f73a1444b503751596d46bbf39fd04365e06b55b"
+    },
+    {
+      "source": "Projects/Project10_软体手控制/docs/TECHNICAL.md",
+      "destination": "vendor/project10/TECHNICAL.md",
+      "sha256": "84e2935040a54fdc8074545cffd60d3a1b37ea8bd7b441d87e172a22e41f6b56"
+    },
+    {
+      "source": "Projects/yolov8_/soft_arm_vision/vision_common.py",
+      "destination": "vendor/vision_common_reference.py",
+      "sha256": "952db607ddeccc14d00c77015fdfb1d61eebcb4d822bbe8f4b81028b1cc61216"
+    },
+    {
+      "source": "Projects/Project10_软体手控制/scservo_sdk/__init__.py",
+      "destination": "vendor/project10/scservo_sdk/__init__.py",
+      "sha256": "9b7f3d18091c1690af5522f6a64334bcd905084efac05d5f23e98be766f78a57"
+    },
+    {
+      "source": "Projects/Project10_软体手控制/scservo_sdk/group_sync_read.py",
+      "destination": "vendor/project10/scservo_sdk/group_sync_read.py",
+      "sha256": "45a66cdd9fff3b5aac29a5fefe49b06c89ee179c3139cce759db6230455eb422"
+    },
+    {
+      "source": "Projects/Project10_软体手控制/scservo_sdk/group_sync_write.py",
+      "destination": "vendor/project10/scservo_sdk/group_sync_write.py",
+      "sha256": "4d5af9eda9960d023602e804ea6ff53287320fc27c75a55ecb7abc3c10b5c5ce"
+    },
+    {
+      "source": "Projects/Project10_软体手控制/scservo_sdk/hls.py",
+      "destination": "vendor/project10/scservo_sdk/hls.py",
+      "sha256": "a88dc2e74d88322bbca273a9f2da0581761e49517cbcf9cebf9390b199449d8f"
+    },
+    {
+      "source": "Projects/Project10_软体手控制/scservo_sdk/port_handler.py",
+      "destination": "vendor/project10/scservo_sdk/port_handler.py",
+      "sha256": "b0ad5264061959a025c6e90019fbc2f2da52b96829be45c99ee104ba95641865"
+    },
+    {
+      "source": "Projects/Project10_软体手控制/scservo_sdk/protocol_packet_handler.py",
+      "destination": "vendor/project10/scservo_sdk/protocol_packet_handler.py",
+      "sha256": "060e080bae119e1a0f9a782b307e340fa073bce5b97dc2c3bf19a0e84cd185a8"
+    },
+    {
+      "source": "Projects/Project10_软体手控制/scservo_sdk/scscl.py",
+      "destination": "vendor/project10/scservo_sdk/scscl.py",
+      "sha256": "377be2a1579cc01677938988e4a14a0719148c51487b2950c586bcb1fce2806c"
+    },
+    {
+      "source": "Projects/Project10_软体手控制/scservo_sdk/scservo_def.py",
+      "destination": "vendor/project10/scservo_sdk/scservo_def.py",
+      "sha256": "9ff6dd689f012b65e2dce2a06a96f5353b36816392b419064729f429afbb700e"
+    },
+    {
+      "source": "Projects/Project10_软体手控制/scservo_sdk/sms_sts.py",
+      "destination": "vendor/project10/scservo_sdk/sms_sts.py",
+      "sha256": "31d7ba23432744a9b6fb8c1959a7ec1e6afee476b2c41739cd57e22a28b41102"
+    }
+  ],
+  "assets": [
+    {
+      "path": "models/gesture_recognizer.task",
+      "url": "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task",
+      "size": 8373440,
+      "sha256": "97952348cf6a6a4915c2ea1496b4b37ebabc50cbbf80571435643c455f2b0482"
+    },
+    {
+      "path": "tests/fixtures/thumb_up.jpg",
+      "url": "https://storage.googleapis.com/mediapipe-assets/thumb_up.jpg",
+      "size": 80388,
+      "sha256": "5d673c081ab13b8a1812269ff57047066f9c33c07db5f4178089e8cb3fdc0291"
+    }
+  ],
+  "wheels": [
+    {
+      "file": "absl_py-2.5.1-py3-none-any.whl",
+      "size": 137673,
+      "sha256": "721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8"
+    },
+    {
+      "file": "certifi-2026.10.19-py3-none-any.whl",
+      "size": 136464,
+      "sha256": "42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b"
+    },
+    {
+      "file": "cffi-2.1.1-cp311-cp311-win_amd64.whl",
+      "size": 185096,
+      "sha256": "42f6930c31dc7f50732c9ae793c2786c7b6b044195967bbdde40bb9be81c4cc0"
+    },
+    {
+      "file": "colorama-0.4.6-py2.py3-none-any.whl",
+      "size": 25335,
+      "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+    },
+    {
+      "file": "contourpy-1.3.3-cp311-cp311-win_amd64.whl",
+      "size": 225234,
+      "sha256": "3519428f6be58431c56581f1694ba8e50626f2dd550af225f82fb5f5814d2a42"
+    },
+    {
+      "file": "cycler-0.12.1-py3-none-any.whl",
+      "size": 8321,
+      "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
+    },
+    {
+      "file": "flatbuffers-25.12.19-py2.py3-none-any.whl",
+      "size": 26661,
+      "sha256": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4"
+    },
+    {
+      "file": "fonttools-4.67.0-cp311-cp311-win_amd64.whl",
+      "size": 1646300,
+      "sha256": "33ae23a531795864fcdbbab91a40c824976e22642c05efca3bd8a0b00630d0e7"
+    },
+    {
+      "file": "iniconfig-2.3.1-py3-none-any.whl",
+      "size": 7552,
+      "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+    },
+    {
+      "file": "kiwisolver-1.5.1-cp311-cp311-win_amd64.whl",
+      "size": 70744,
+      "sha256": "1a7587dc335f2c0f5bd577fd0540bd16c66006bdb60f759a1059f025e6c4f071"
+    },
+    {
+      "file": "matplotlib-3.11.2-cp311-cp311-win_amd64.whl",
+      "size": 9329982,
+      "sha256": "a24d5fd36e4f0e742c3851dcd20810e56a95633a342e4bf6cb591c678e8fe61f"
+    },
+    {
+      "file": "mediapipe-1.1.1-py3-none-win_amd64.whl",
+      "size": 22764009,
+      "sha256": "a4b27829e808cd659e7cf481cbbbfc31917092a1ebcb7eafed2395dbabcd2499"
+    },
+    {
+      "file": "numpy-2.4.6-cp311-cp311-win_amd64.whl",
+      "size": 12608406,
+      "sha256": "1e254a00cdf42b1e4d5b3d68d33af63268d41340d8885df2ab6470f2e1500147"
+    },
+    {
+      "file": "opencv_contrib_python-5.0.0.93-cp37-abi3-win_amd64.whl",
+      "size": 53822579,
+      "sha256": "461622db95c964652d4d8fda171034961c3de270f78a6095aaad31050771774a"
+    },
+    {
+      "file": "packaging-26.3-py3-none-any.whl",
+      "size": 129956,
+      "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c"
+    },
+    {
+      "file": "pillow-13.0.0-cp311-cp311-win_amd64.whl",
+      "size": 7278471,
+      "sha256": "d7710eb676e9bb68965cb045be0d333b4c0d7f9dfbaa7fbf121385b1588683d3"
+    },
+    {
+      "file": "pluggy-1.7.0-py3-none-any.whl",
+      "size": 27082,
+      "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+    },
+    {
+      "file": "pycparser-3.12-py3-none-any.whl",
+      "size": 62600,
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+    },
+    {
+      "file": "pygments-2.21.0-py3-none-any.whl",
+      "size": 1250147,
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+    },
+    {
+      "file": "pyparsing-3.3.3-py3-none-any.whl",
+      "size": 126420,
+      "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4"
+    },
+    {
+      "file": "pyserial-3.5-py2.py3-none-any.whl",
+      "size": 90585,
+      "sha256": "c4451db6ba391ca6ca299fb3ec7bae67a5c55dde170964c7a14ceefec02f2cf0"
+    },
+    {
+      "file": "pytest-9.1.1-py3-none-any.whl",
+      "size": 386536,
+      "sha256": "37a86b45efb9a47a61a36449063e8e18d0cab3161329fc099eb21783169c4f0c"
+    },
+    {
+      "file": "python_dateutil-3.0.0-py2.py3-none-any.whl",
+      "size": 94659,
+      "sha256": "3c79630202e4152c6add678446984236efe4f57e84d8e892aab0637bab82e9fd"
+    },
+    {
+      "file": "six-1.17.0-py2.py3-none-any.whl",
+      "size": 11050,
+      "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+    },
+    {
+      "file": "sounddevice-0.5.6-py3-none-win_amd64.whl",
+      "size": 1009630,
+      "sha256": "7f4162f514f007b0bf25a3ccfed3f1705bc2ec311888a90232729eec4f57a4f4"
+    },
+    {
+      "file": "tzdata-2026.5-py2.py3-none-any.whl",
+      "size": 347996,
+      "sha256": "b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac"
+    }
+  ],
+  "references": [
+    "https://developers.google.com/edge/mediapipe/solutions/vision/gesture_recognizer/python",
+    "https://github.com/google-ai-edge/mediapipe-samples/blob/main/examples/gesture_recognizer/raspberry_pi/recognize.py",
+    "https://github.com/ftservo/FTServo_Arduino/blob/main/README.md"
+  ]
+}

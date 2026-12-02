@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手势 · 软体手映射控制台</title>
+<link rel="icon" href="/app.ico">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8.8 12.9 7.6 4.8"/>
+          <path d="M12.3 12.9V3.4"/>
+          <path d="M15.9 12.9 16.8 4.8"/>
+          <path d="M7.8 12.6h9.6v2.4a4 4 0 0 1-4 4h-1.6a4 4 0 0 1-4-4z"/>
+          <path d="M9.6 19v1.8h4.8V19"/>
+          <path d="M7.8 14.2 5.2 12.2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">手势 · 软体手</div>
+        <div class="brand-sub">本地识别与映射</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="work"><span class="icon">&#xE80F;</span><span class="label">工作台</span></button>
+      <button class="nav-item" data-page="mapping"><span class="icon">&#xE765;</span><span class="label">映射与标定</span></button>
+      <button class="nav-item" data-page="base"><span class="icon">&#xE90F;</span><span class="label">基准调试</span></button>
+      <button class="nav-item" data-page="presets"><span class="icon">&#xE771;</span><span class="label">手势与动作</span></button>
+      <button class="nav-item" data-page="log"><span class="icon">&#xE772;</span><span class="label">运行日志</span></button>
+    </nav>
+    <div class="side-bottom">
+      <div class="theme-row"><span class="theme-cap">主题</span><div class="pills" id="themePills"></div></div>
+      <button class="btn btn-danger estop" id="btnEstop">急停关力矩 · F12</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- 工作台 -->
+    <section class="page" id="page-work">
+      <div class="page-header">
+        <div class="page-glyph">&#xE80F;</div>
+        <div>
+          <h1 class="page-title">工作台</h1>
+          <div class="page-subtitle">本地识别 / 六路绳驱映射</div>
+        </div>
+        <div class="badge" id="badge">仅预览 · 未连接总线</div>
+      </div>
+      <div class="work-grid">
+        <div class="card video-card">
+          <div class="video-bar">
+            <select class="select" id="source"></select>
+            <button class="btn" id="btnChooseVideo" hidden>选择视频</button>
+            <input type="file" id="videoFile" accept=".mp4,.avi,.mov,.mkv,.webm" hidden>
+            <button class="btn btn-primary" id="btnStart">开始预览</button>
+            <button class="btn" id="btnStop">停止预览</button>
+            <button class="btn" id="btnRecord">录制 CSV</button>
+            <span class="muted small fps" id="fps">-- FPS</span>
+          </div>
+          <div class="muted small note" id="sourceHelp">选择摄像头进行实时识别。</div>
+          <div class="muted small note" id="videoFileInfo" role="status" aria-live="polite" hidden>先选择电脑上的人手录像。</div>
+          <div class="video-wrap">
+            <img id="video" alt="" hidden>
+            <div class="empty video-empty" id="videoEmpty">让手进入画面<br><br>点击开始预览</div>
+          </div>
+          <div class="muted small signal" id="signal">识别与机械手连接独立；仅预览时不访问串口。</div>
+        </div>
+        <div class="side-col">
+          <div class="card">
+            <div class="card-head">
+              <div class="icon-tile">&#xE7F4;</div>
+              <div><div class="card-title">识别到的手势</div></div>
+            </div>
+            <div class="gesture-big" id="gesture">等待画面</div>
+            <div class="muted small" id="score">稳定识别后才触发手势动作</div>
+            <div class="channels" id="channels"></div>
+            <div class="muted small note">比例为弯曲指标；步数为计划目标，均非真实指角。</div>
+            <div class="muted small note" id="calibrationHint">未做人手标定时，握拳不一定显示 100%。</div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div class="icon-tile">&#xE850;</div>
+              <div><div class="card-title">连接与跟随</div></div>
+            </div>
+            <div class="cluster">
+              <select class="select" id="busKind"><option>HLS实机</option></select>
+              <input class="input" id="port" placeholder="串口号，如 COM3">
+            </div>
+            <div class="cluster">
+              <button class="btn" id="btnRefreshPorts">刷新端口</button>
+              <button class="btn btn-primary" id="btnConnect">连接并读基准</button>
+            </div>
+            <div class="cluster">
+              <button class="btn" id="btnRead">读取位置</button>
+              <button class="btn" id="btnDisconnect">断开</button>
+            </div>
+            <div class="cluster">
+              <button class="btn btn-primary" id="btnArm">启用跟随</button>
+              <button class="btn" id="btnPause">暂停 · Esc</button>
+            </div>
+            <div class="cluster">
+              <label class="inline-label" for="quickSpeed">舵机速度（1–60）</label>
+              <input class="input narrow" id="quickSpeed" type="number" min="1" max="60" step="1">
+              <label class="inline-label" for="quickSlew">爬坡率（步/秒）</label>
+              <input class="input" id="quickSlew" type="number" min="1" max="20000" step="100" style="width:110px">
+              <button class="btn" id="btnQuickApply">应用跟随参数</button>
+            </div>
+            <div class="muted small note" id="quickHint">速度决定舵机转多快；爬坡率需不低于 速度×50，否则会拖慢跟随（速度 50 → 建议 ≥ 2500）。默认 20000 = 软件不设瓶颈，快慢由舵机速度决定。应用后需重新启用跟随。</div>
+            <button class="btn" id="btnResetAll" disabled>全局复位 · 回到当前基准</button>
+            <div class="muted small note">复位会驱动六路舵机；暂停只停止发送新目标。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 映射与标定 -->
+    <section class="page" id="page-mapping" hidden>
+      <div class="page-header">
+        <div class="page-glyph">&#xE765;</div>
+        <div>
+          <h1 class="page-title">映射与标定</h1>
+          <div class="page-subtitle">先做好一根手指，再逐路添加；保存后不会自动运动</div>
+        </div>
+      </div>
+      <div class="scroll">
+        <div class="content">
+          <div class="cal-steps" aria-label="标定步骤">
+            <button class="cal-step active" data-cal-goto="0"><b>1</b>选一指</button>
+            <button class="cal-step" data-cal-goto="1"><b>2</b>采集人手</button>
+            <button class="cal-step" data-cal-goto="2"><b>3</b>记录软体手</button>
+            <button class="cal-step" data-cal-goto="3"><b>4</b>核对保存</button>
+          </div>
+          <div class="card cal-panel" data-cal-step="0">
+            <div class="card-title">选择标定通道</div>
+            <p class="muted note">拇指有三路绳驱，分别示教根部摆动、中段弯曲和指尖弯曲。每路的人手姿态 A、B 分别对应软体手的两个实测位置。</p>
+            <label class="field">本次标定的通道<select class="select" id="calChannel"></select></label>
+            <p class="muted note">先在工作台打开真实摄像头；需要记录机械位置时，再连接实际串口。基准调整统一放在“基准调试”页。</p>
+            <button class="btn" id="btnCalWork">去工作台连接 / 开预览</button>
+          </div>
+          <div class="card cal-panel" data-cal-step="1" hidden>
+            <div class="card-title" id="calPoseTitle">采集人手姿态</div>
+            <p class="muted note" id="calPoseHelp"></p>
+            <div class="cal-pair">
+              <div class="cal-position"><h3 id="calPoseA"></h3><button class="btn" id="btnWizardOpen">采集姿态 A</button><output id="calHumanOpen">未采集</output></div>
+              <div class="cal-position"><h3 id="calPoseB"></h3><button class="btn" id="btnWizardClosed">采集姿态 B</button><output id="calHumanClosed">未采集</output></div>
+            </div>
+            <p class="muted note" id="calPosePreview"></p>
+          </div>
+          <div class="card cal-panel" data-cal-step="2" hidden>
+            <div class="card-title">记录软体手的两个安全位置</div>
+            <p class="muted note">本机自然张开无需平铺：食指、中指、无名指仍约弯 35°；拇指也自然弯曲，根部、中部、指尖三路分别记录，不要求共线。姿态由你观察确认，摄像头只识别人手。</p>
+            <p class="muted note" id="calMotorHelp"></p>
+            <button class="btn" id="btnCalDebug">去调试本次通道</button>
+            <div class="cal-pair">
+              <div class="cal-position"><h3 id="calMotorA"></h3><button class="btn" id="btnRobotOpen">读取当前位置为 A</button><label>相对当前基准（步）<input class="input" id="calRobotOpen" placeholder="读取，或填写已实测步数"></label></div>
+              <div class="cal-position"><h3 id="calMotorB"></h3><button class="btn" id="btnRobotClosed">读取当前位置为 B</button><label>相对当前基准（步）<input class="input" id="calRobotClosed" placeholder="读取，或填写已实测步数"></label></div>
+            </div>
+            <p class="muted note">默认 0 只是当前基准，不代表已实测。不自动找机械极限、不猜方向；改变基准或重新上电后，重新核对两个位置。</p>
+          </div>
+          <div class="card cal-panel" data-cal-step="3" hidden>
+            <div class="card-title">核对这一指，再保存</div>
+            <div class="cal-summary" id="calSummary"></div>
+            <label class="confirm-label"><input type="checkbox" id="calEnabled">启用本通道（其他通道保持原设置）</label>
+            <p class="muted note">点“应用并保存配置”保存修改。回到工作台或基准调试页启用跟随，核对弹窗列出的通道、当前基准和端点。</p>
+          </div>
+          <div class="cal-actions"><button class="btn" id="btnCalPrev">上一步</button><span class="muted small" id="calProgress"></span><button class="btn btn-primary" id="btnCalNext">下一步</button></div>
+          <details class="advanced" id="advancedMapping">
+            <summary>高级设置：完整通道表、多点曲线、识别与发送参数</summary>
+            <div class="advanced-body">
+          <div class="card">
+            <div class="card-head">
+              <div class="icon-tile">&#xE765;</div>
+              <div>
+                <div class="card-title">通道映射</div>
+                <div class="card-desc">每路：实测相对步数端点 × 人手指标</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <table class="map-table" id="mapTable">
+                <thead>
+                  <tr><th>通道 / ID</th><th>启用</th><th>A 相对步数</th><th>B 相对步数</th><th>人手姿态 A</th><th>人手姿态 B</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <div class="cluster capture-row">
+                <button class="btn" id="btnCapOpen">采集三指张开</button>
+                <button class="btn" id="btnCapClosed">采集三指弯曲</button>
+                <span class="muted small">仅采集食指、中指、无名指。拇指三路请在上方逐路示教。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="icon-tile">&#xE945;</div>
+              <div>
+                <div class="card-title">单指多点映射（可选）</div>
+                <div class="card-desc">0%和100%沿用上表端点；这里仅填实测中间点；预览不下发动作</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="cluster">
+                <select class="select" id="curveChannel"></select>
+                <label class="inline-label">人手 A → B 比例（%）</label>
+                <input class="input narrow" id="curveRatio" value="50">
+                <label class="inline-label">实测相对步数</label>
+                <input class="input narrow" id="curveDelta">
+                <button class="btn" id="btnCurveAdd">添加 / 更新中间点</button>
+                <button class="btn" id="btnCurveRemove">移除选中中间点</button>
+                <button class="btn" id="btnCurveReset">恢复两端点线性</button>
+              </div>
+              <div class="curve-split">
+                <table class="map-table curve-table" id="curveTable">
+                  <thead><tr><th>人手比例</th><th>相对步数</th><th>工作点</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+                <svg id="curveSvg" viewBox="0 0 400 170" preserveAspectRatio="none"></svg>
+              </div>
+              <div class="muted small" id="curveStatus">先在上表填写该通道的两个实测端点。</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="icon-tile">&#xE713;</div>
+              <div><div class="card-title">识别与发送设置</div></div>
+            </div>
+            <div class="card-body">
+              <div class="settings-grid" id="settingsGrid"></div>
+              <div class="settings-grid extra">
+                <div class="field"><label>控制模式</label>
+                  <select class="select" id="mode"><option>手指连续跟随</option><option>稳定手势切换</option></select></div>
+                <div class="field"><label>识别哪只手</label>
+                  <select class="select" id="hand"><option>任意单手</option><option>左手</option><option>右手</option></select></div>
+              </div>
+            </div>
+          </div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="confirm-bar card">
+        <label class="confirm-label"><input type="checkbox" id="confirmed"> 我已在当前绳路、供电和锚点下核对启用通道的舵机端点与所有中间点</label>
+        <div class="confirm-actions">
+          <button class="btn btn-primary" id="btnApply">应用并保存配置</button>
+          <button class="btn" id="btnReload">重新加载配置</button>
+          <button class="btn" id="btnManual">打开使用手册</button>
+        </div>
+      </div>
+      <div class="cal-pip" id="calPip" hidden>
+        <img id="calPipImg" alt="摄像头画面">
+        <span class="muted small">摄像头画中画 · 与工作台共用同一路预览</span>
+      </div>
+    </section>
+
+    <!-- 基准调试 -->
+    <section class="page" id="page-base" hidden>
+      <div class="page-header">
+        <div class="page-glyph">&#xE90F;</div>
+        <div>
+          <h1 class="page-title">基准调试</h1>
+          <div class="page-subtitle">调整基准与单路位置；执行动作会暂停跟随</div>
+        </div>
+        <div class="muted small" id="debugConnection">未连接总线；调试动作需先连接</div>
+      </div>
+      <div class="base-grid">
+        <div class="card">
+          <div class="card-head">
+            <div class="icon-tile">&#xE9D9;</div>
+            <div>
+              <div class="card-title">六路舵机</div>
+              <div class="card-desc">选中一路后在下方面板调试</div>
+            </div>
+          </div>
+          <div class="servo-grid" id="servoGrid"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div class="icon-tile">&#xE945;</div>
+            <div>
+              <div class="card-title">调试动作</div>
+              <div class="card-desc">目标在“选中调试”的通道上发送</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="seg" id="debugMode">
+              <button class="seg-btn active" data-mode="offset">相对当前基准</button>
+              <button class="seg-btn" data-mode="absolute">绝对步数</button>
+            </div>
+            <div class="cluster live-row">
+              <label class="confirm-label"><input type="checkbox" id="debugLive"> 实时发送（拖动滑块即时下发）</label>
+            </div>
+            <div class="field"><label>目标值（步）<span class="muted small" id="sliderHint"> −20000 ~ +20000</span></label>
+              <div class="slider-row">
+                <input type="range" id="debugSlider" min="-20000" max="20000" step="1" value="0">
+                <input class="input narrow" id="debugEntry" value="0">
+                <button class="btn btn-primary" id="btnDebugRun">执行</button>
+                <button class="btn" id="btnDebugZero">复位（回基准）</button>
+              </div>
+            </div>
+            <div class="cluster quick">
+              <button class="btn" data-step="-1000">-1000</button>
+              <button class="btn" data-step="-100">-100</button>
+              <button class="btn" data-step="100">+100</button>
+              <button class="btn" data-step="1000">+1000</button>
+            </div>
+            <div class="cluster">
+              <label class="inline-label">速度（1–60）</label>
+              <input class="input narrow" id="debugSpeed" value="45">
+            </div>
+            <div class="cluster">
+              <button class="btn btn-primary" id="btnDebugArm">启用跟随</button>
+              <button class="btn" id="btnDebugPause">暂停跟随</button>
+              <span class="muted small" id="debugFollowHint">执行动作/改基准会暂停跟随；在这里直接恢复，不用回工作台</span>
+            </div>
+            <div class="cluster">
+              <button class="btn" id="btnDebugBaseHere">当前位置记为该路基准</button>
+              <button class="btn" id="btnDebugBaseApply">应用输入为新基准</button>
+                <button class="btn" id="btnDebugBaseRestore">恢复启动基准</button>
+            </div>
+              <button class="btn" id="btnRebase">把当前姿态记为新基准（整手）</button>
+              <button class="btn" id="btnBackCalibration">返回快速标定，记录当前位置</button>
+            <div class="muted small" id="debugStatus">每次执行都会暂停跟随并清除端点确认。</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-tile">&#xE787;</div>
+          <div>
+            <div class="card-title">基准历史快照</div>
+          <div class="card-desc">自动快照仅本连接内存；手动快照已写入本地文件，重连后仍在</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="history-split">
+          <div class="history-col">
+            <div class="history-head"><b>自动快照</b><span class="muted small">保留最近2份</span></div>
+            <ul class="history-list" id="snapAuto"></ul>
+          </div>
+          <div class="history-col">
+            <div class="history-head"><b>手动保存的全部基准</b><span class="muted small">永久保留 · 存入本地文件（logs/base_snapshots.json）</span></div>
+            <ul class="history-list" id="snapManual"></ul>
+          </div>
+          </div>
+          <div class="cluster">
+            <button class="btn" data-snap="save-auto" disabled>保存当前基准（自动快照）</button>
+            <button class="btn" data-snap="save-manual" disabled>手动保存全部基准</button>
+            <button class="btn" id="btnSnapRestore">恢复选中快照</button>
+            <button class="btn" id="btnSnapDelete">删除选中快照</button>
+          </div>
+          <div class="muted small note">「恢复选中快照」覆盖当前全部六路基准（本连接内存），恢复会暂停跟随并清除端点确认。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 手势与旧动作 -->
+    <section class="page" id="page-presets" hidden>
+      <div class="page-header">
+        <div class="page-glyph">&#xE771;</div>
+        <div>
+          <h1 class="page-title">手势与动作</h1>
+          <div class="page-subtitle">稳定手势切换：使用同一组实测端点</div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="muted intro">手势需连续稳定约0.35秒。识别不明确时不发新目标；没有小指通道，因此只映射已有六路。</div>
+        <div class="card">
+          <div class="card-head">
+            <div class="icon-tile">&#xE765;</div>
+            <div>
+              <div class="card-title">手势映射</div>
+              <div class="card-desc">每个稳定手势可触发一组端点</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="gesture-grid" id="gestureGrid"></div>
+            <button class="btn btn-primary" id="btnGestureApply">应用并保存手势映射</button>
+          </div>
+        </div>
+        <div class="card" id="actionsCard">
+          <div class="card-head">
+            <div class="icon-tile">&#xE771;</div>
+            <div><div class="card-title">动作预设</div><div class="card-desc">按步骤运行，也可以新增和修改；保存后不会自动运动</div></div>
+          </div>
+          <div class="card-body">
+            <div class="preset-toolbar">
+              <label class="field preset-picker">选择动作<select class="select" id="presetName"></select></label>
+              <label class="field">运行速度（1–60）<input class="input narrow" id="presetSpeed" type="number" min="1" max="60" step="1"></label>
+            </div>
+            <div class="cluster preset-buttons">
+              <button class="btn btn-primary" id="btnPresetRun">运行</button>
+              <button class="btn" id="btnPresetStop">停止动作 · Esc</button>
+              <button class="btn" id="btnPresetEdit">修改</button>
+              <button class="btn" id="btnPresetNew">新增</button>
+              <button class="btn" id="btnPresetDelete">删除</button>
+            </div>
+            <div class="muted small note">目标均为相对当前基准的位置，不逐步累加；同一步的手指一起发送。停留从指令发送后计时，不保证已到位。</div>
+            <ol class="preset-preview" id="presetPreview" aria-label="动作步骤预览"></ol>
+            <div class="preset-status note" id="presetStatus" role="status" aria-live="polite"></div>
+            <div class="preset-confirm" id="presetConfirm" role="group" aria-label="动作确认" hidden>
+              <div class="card-title" id="presetConfirmTitle"></div>
+              <p class="note" id="presetConfirmText"></p>
+              <div class="cluster">
+                <button class="btn btn-primary" id="btnPresetConfirm">确认运行</button>
+                <button class="btn" id="btnPresetConfirmCancel">取消</button>
+              </div>
+            </div>
+            <div class="preset-editor" id="presetEditor" hidden>
+              <div class="card-title" id="presetEditorTitle">修改动作</div>
+              <label class="field">动作名称<input class="input" id="presetEditName" maxlength="64" placeholder="给动作起一个名字"></label>
+              <div class="muted small note">每一步勾选要移动的手指，填写相对基准的目标步数；未勾选的手指保持原目标。修改不会驱动舵机。</div>
+              <div id="presetSteps"></div>
+              <button class="btn" id="btnPresetAddStep">添加一步</button>
+              <div class="cluster">
+                <button class="btn btn-primary" id="btnPresetSave">确认修改</button>
+                <button class="btn" id="btnPresetCancel">取消</button>
+              </div>
+              <div class="preset-status note" id="presetEditStatus" role="status"></div>
+            </div>
+            <div class="cluster" id="presetImportRow">
+              <button class="btn" id="btnImportPreset">将该预设末姿态导入为待核对端点</button>
+            </div>
+            <div class="muted small note">仅导入明确写出的相对步数，不执行序列，不自动启用通道；端点确认会被清除。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 运行日志 -->
+    <section class="page" id="page-log" hidden>
+      <div class="page-header">
+        <div class="page-glyph">&#xE772;</div>
+        <div>
+          <h1 class="page-title">运行日志</h1>
+          <div class="page-subtitle">界面与控制线程的运行信息</div>
+        </div>
+      </div>
+      <div class="card log-card">
+        <pre class="logbox" id="logbox"></pre>
+      </div>
+    </section>
+
+    <div class="statusbar" id="footer">先预览识别，再标定映射；未确认的端点不会驱动实机。</div>
+  </main>
+</div>
+<div class="toasts" id="toasts"></div>
+<script src="app.js"></script>
+</body>
+</html>

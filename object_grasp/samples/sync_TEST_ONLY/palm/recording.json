@@ -1,0 +1,22 @@
+{
+  "active": false,
+  "path": "palm",
+  "frames": 2,
+  "image_size": [
+    160,
+    120
+  ],
+  "error": "",
+  "nominal_playback_fps": 20.0,
+  "first_received": 1001.0,
+  "last_received": 1011.0,
+  "timing_source": "frames.jsonl, not AVI playback rate",
+  "codec": "FFV1",
+  "lossless": true,
+  "stop_reason": "trial_finished",
+  "closed_at": "2026-11-29T15:51:09.143305+08:00",
+  "camera_role_check": {
+    "camera": 0,
+    "checked": false
+  }
+}

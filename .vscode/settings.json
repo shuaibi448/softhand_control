@@ -1,0 +1,5 @@
+﻿{
+  "python.defaultInterpreterPath": "${env:USERPROFILE}\\miniconda3\\envs\\shoushi\\python.exe",
+  "python.terminal.activateEnvironment": true,
+  "python.terminal.launchArgs": ["-s"]
+}

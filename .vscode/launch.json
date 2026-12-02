@@ -1,0 +1,18 @@
+﻿{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "手势软体手 · shoushi",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "python": "${env:USERPROFILE}\\miniconda3\\envs\\shoushi\\python.exe",
+      "pythonArgs": ["-s"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONNOUSERSITE": "1"
+      }
+    }
+  ]
+}
